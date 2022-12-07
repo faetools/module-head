@@ -1,0 +1,4 @@
+github.com/faetools/module-gtm v0.0.0-20221126165048-8859b2ece058 h1:yLa+Zr6pnfuGewvtxfjxBJygqxS3VPsavVRL9ShKtC0=
+github.com/faetools/module-gtm v0.0.0-20221126165048-8859b2ece058/go.mod h1:GJxwVWKUXuxwfzkeozIyd/6TVN0fm8QbOZzaf64XnWY=
+github.com/faetools/module-katex v0.0.0-20221126170945-6f730372e6dc h1:6UgUZtUzNb7EcnNNTvKGn2S5Tqee55fpQlpcuLZb3X0=
+github.com/faetools/module-katex v0.0.0-20221126170945-6f730372e6dc/go.mod h1:32paKmdH6qBrEmbXZvvNksgou+WKx7N9i51nGBKkfHQ=

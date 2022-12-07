@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="{{ .Site.LanguageCode | default "en" }}">
+{{ partial "head" . }}
+
+<header>
+  {{ if not (gt (len .Site.Menus) 1) }}
+    <a href="{{ .Site.BaseURL }}" class="title">{{ .Site.Title }}</a>
+  {{ end }}
+  {{ range $menu, $items := .Site.Menus }}
+    <nav>
+    {{ range $items }}
+      <a href="{{ .URL }}">{{ .Name }}</a>
+    {{ end }}
+    </nav>
+  {{ end }}
+</header>
+
+{{- block "main" . }}{{- end }}
+
+</html>

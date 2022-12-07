@@ -1,0 +1,5 @@
+module:
+  imports:
+    - path: github.com/faetools/module-katex
+    - path: github.com/faetools/module-gtm
+    - path: github.com/faetools/module-css-bundler
