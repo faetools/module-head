@@ -90,12 +90,15 @@
 	{{/* TODO section */}}
 	{{/*  <meta property="article:section" content="{{ . }}">  */}}
 
-	{{ with delimit .Keywords "," }}
-	<!--
-		article:tag (string array)
-		Tag words associated with this article.
-	-->
-	<meta property="article:tag" content="{{ . }}">
+	{{ range .Keywords }}
+		<!--
+			article:tag (string array)
+			Tag words associated with this article.
+
+			Arrays
+			If a tag can have multiple values, just put multiple versions of the same <meta> tag on your page. The first tag (from top to bottom) is given preference during conflicts.
+		-->
+		<meta property="article:tag" content="{{ . }}">
 	{{ end }}
 {{ else }}
 	<meta property="og:type" content="website">
