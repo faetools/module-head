@@ -129,10 +129,13 @@
 {{ $breadcrumb := newScratch }}
 {{ $breadcrumb.Set "@type" "BreadcrumbList" }}
 {{ $breadcrumb.Set "@id" $breadcrumbID }}
-{{ $breadcrumb.Set "itemListElement" slice }}
 
-{{ range $i, $el := partial "breadcrumbs/pages" . }}
-	{{ $breadcrumb.Add "itemListElement" (dict "@type" "ListItem" "position" (add $i 1) "name" .Title "item" .Permalink) }}
+{{ with partial "breadcrumbs/pages" . }}
+	{{ $breadcrumb.Set "itemListElement" slice }}
+
+	{{ range $i, $el := . }}
+		{{ $breadcrumb.Add "itemListElement" (dict "@type" "ListItem" "position" (add $i 1) "name" .Title "item" .Permalink) }}
+	{{ end }}
 {{ end }}
 
 {{ $schema.Add "@graph" $breadcrumb.Values }}

@@ -11,9 +11,11 @@
 	Reference alternative output formats.
 -->
 {{ range .AlternativeOutputFormats -}}
-	{{/*  TODO test
-		e.g. for RSS, is media type == "application/rss+xml"?  */}}
-	<link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .Permalink }}">
+	<link
+		rel="{{ .Rel }}"
+		{{ printf `type="%s"` .MediaType.Type | safeHTMLAttr }}
+		href="{{ .Permalink }}"
+	>
 {{ end -}}
 
 <!--
