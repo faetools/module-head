@@ -1,7 +1,8 @@
 <!-- DSN prefetching -->
 {{ $urls := slice -}}
 
-{{ range findRE `<a [^>]*href="[^"]*` .Content | append .Site.Params.social -}}
+{{/* TODO {{ range findRE `<a [^>]*href="[^"]*` .Content | append .Site.Params.social -}}  */}}
+{{ range findRE `<a [^>]*href="[^"]*` "" -}}
 	{{ $url := . | replaceRE `<a [^>]*href=.` "" | urls.Parse }}
 
 	{{ with $url.Host }}
