@@ -1,0 +1,170 @@
+<!--
+	Open Graph protocol
+
+	"The Open Graph is an internet protocol that was originally created by Facebook to standardize the use of metadata within a webpage to represent the content of a page."
+	https://www.freecodecamp.org/news/what-is-open-graph-and-how-can-i-use-it-for-my-website/
+
+	Documentation: https://ogp.me/
+-->
+
+<!--
+	og:site_name
+	If your object is part of a larger web site, the name which should be displayed for the overall site, e.g. "IMDb".
+-->
+<meta property="og:site_name" content="{{ .Site.Title }}">
+
+<!--
+	og:url
+	The canonical URL of your object that will be used as its permanent ID in the graph, e.g., "https://www.imdb.com/title/tt0117500/".
+-->
+<meta property="og:url" content="{{ .Params.canonicalURL | default .Permalink }}">
+
+<!--
+	og:title
+	The title of your object as it should appear within the graph, e.g., "The Rock".
+-->
+<meta property="og:title" content="{{ partial "seo/title" . }}">
+
+<!--
+	og:description
+	A one to two sentence description of your object.
+-->
+{{ with partial "seo/description" . }}
+<meta property="og:description" content="{{ . }}">
+{{ end }}
+
+{{/*  TODO  */}}
+{{/*  {{ $social := partialCached "get/social" . }}  */}}
+{{ $social := slice }}
+
+{{ if .IsPage }}
+	<!-- Article Properties -->
+
+	<!--
+		og:type
+		The type of your object, e.g., "video.movie". Depending on the type you specify, other properties may also be required.
+	-->
+	<meta property="og:type" content="article">
+
+	<!--
+		article:published_time (datetime)
+		When the article was first published.
+	-->
+	{{ with .PublishDate }}
+	<meta property="article:published_time" content="{{ . }}">
+	{{ end }}
+
+	<!--
+		article:modified_time (datetime)
+		When the article was last changed.
+	-->
+	{{ with .Lastmod }}
+	<meta property="article:modified_time" content="{{ . }}">
+	{{ end }}
+
+	<!--
+		article:expiration_time (datetime)
+		When the article is out of date after.
+	-->
+	{{ with .ExpiryDate }}
+	<meta property="article:expiration_time" content="{{ . }}">
+	{{ end }}
+
+	<!--
+		article:author (profile array)
+		Writers of the article.
+	-->
+	{{/* TODO author */}}
+	{{/*  <meta property="article:author" content="{{ . }}">  */}}
+
+			{{/*  TODO  */}}
+	{{/*  {{ with $social.facebook }}
+		<meta property="article:publisher" content="{{ .link }}">
+		<meta property="article:author" content="{{ .link }}">
+	{{ end }}  */}}
+
+	<!--
+		article:section (string)
+		A high-level section name, e.g. "Technology".
+	-->
+	{{/* TODO section */}}
+	{{/*  <meta property="article:section" content="{{ . }}">  */}}
+
+	{{ with delimit .Keywords "," }}
+	<!--
+		article:tag (string array)
+		Tag words associated with this article.
+	-->
+	<meta property="article:tag" content="{{ . }}">
+	{{ end }}
+{{ else }}
+	<meta property="og:type" content="website">
+{{ end }}
+
+<!--
+	og:locale
+	The locale these tags are marked up in. Of the format language_TERRITORY. Default is en_US.
+-->
+{{ with .Site.Params.locale }}
+<meta property="og:locale" content="{{ . }}">
+{{ else }}
+{{/* TODO {{ errorf "No locale defined for language %q." .Lang }}  */}}
+{{ end }}
+
+{{/*  TODO featured image  */}}
+{{/*  {{ $featured := partial "img/featured" . -}}  */}}
+{{ $featured := slice -}}
+{{ $verbose := false -}}
+
+<!--
+	Featured image
+	We choose the image dimensions preferred by facebook.
+-->
+{{ with $featured }}{{ with .facebook }}
+	<!--
+		og:image
+		An image URL which should represent your object within the graph.
+	-->
+	<meta property="og:image" content="{{ .Permalink }}">
+
+	{{ if $verbose }}
+		<!--
+			og:image:url
+			Identical to og:image.
+		-->
+		<meta property="og:image:url" content="{{ .Permalink }}">
+
+		<!--
+			og:image:secure_url
+			An alternate url to use if the webpage requires HTTPS.
+		-->
+		<meta property="og:image:secure_url" content="{{ .Permalink }}">
+	{{ end }}
+
+	{{ if ne .MediaType.SubType "svg" }}
+		<!--
+			og:image:width
+			The number of pixels wide.
+		-->
+		<meta property="og:image:width" content="{{ .Width }}">
+
+		<!--
+			og:image:height
+			The number of pixels high.
+		-->
+		<meta property="og:image:height" content="{{ .Height }}">
+	{{ end }}
+
+	<!--
+		og:image:type
+		A MIME type for this image.
+	-->
+	<meta property="og:image:type" content="{{ .MediaType }}">
+
+	<!--
+		og:image:alt
+		A description of what is in the image (not a caption). If the page specifies an og:image it should specify og:image:alt.
+		TODO do better than the title
+	-->
+	<meta property="og:image:alt" content="{{ $.Title }}">
+{{ end }}{{ end }}

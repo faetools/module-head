@@ -1,0 +1,14 @@
+<!-- DSN prefetching -->
+{{ $urls := slice -}}
+
+{{ range findRE `<a [^>]*href="[^"]*` .Content | append .Site.Params.social -}}
+	{{ $url := . | replaceRE `<a [^>]*href=.` "" | urls.Parse }}
+
+	{{ with $url.Host }}
+		{{ $urls = $urls | append (print "//" .) }}
+	{{ end }}
+{{ end -}}
+
+{{ range (uniq $urls) }}
+	<link rel="dns-prefetch" href="{{ . }}" />
+{{ end }}

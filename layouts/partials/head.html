@@ -1,12 +1,166 @@
-<title>{{ if .Title }}{{ .Title }} | {{ end }}{{ .Site.Title }}</title>
-<meta charset="utf-8">
-{{- if or .Description .Site.Params.description }}
-<meta name="description" content="{{ .Description | default .Site.Params.description }}">
-{{- end }}
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-{{ partial "head/css" . }}
-<link rel="canonical" href="{{ .Permalink }}">
-<link rel="alternate" type="application/rss+xml" href="{{ with .OutputFormats.Get "RSS" }}{{ .RelPermalink }}{{ end }}" title="{{ .Site.Title }}">
-<!-- TODO phase out in favor of JS bundler -->
-{{ partial "inject/tex" . }}
-{{ partialCached "gtm/head" . }}
+<!--
+	The HTML <head> element contains machine-readable information (metadata) about the document, like its title, scripts, and style sheets.
+-->
+<head>
+
+	<!--
+		Declare the document's character encoding.
+
+		"Browsers perform content type sniffing [...]. They only sniff a limited number of bytes at the beginning of the document for these purposes, though, so anything that is intended to affect the content sniffing or character encoding sniffing should be near the beginning of the document.
+
+		For this reason, HTML5 specifies that any meta tag which is used to specify the character set [...] must be within the first 1024 bytes of the file in order to take effect."
+	-->
+	<meta charset="UTF-8">
+
+	<!--
+		NOTE: Some people put this tag here:
+
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+		However, the recommendation is "to leave this tag out altogether, unless you must support old legacy browsers".
+		https://stackoverflow.com/questions/6771258/what-does-meta-http-equiv-x-ua-compatible-content-ie-edge-do
+	-->
+
+	<!--
+		Define the viewport.
+
+		For more info, see: https://web.dev/responsive-web-design-basics/#viewport
+	-->
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+
+	<!--
+		Define the title that appears in the browser tab and search results.
+		This is the only tag that is actually mandatory.
+		TODO allow override via the seo module.
+	-->
+	<title>{{ partial "seo/title" . }}</title>
+
+	<!--
+		Provide a short description of the page. In some situations, this description is used in the snippet shown in search results.
+	-->
+	{{- with partial "seo/description" . | default .Site.Params.description }}
+	<meta name="description" content="{{ . }}" />
+	{{- end }}
+
+	<!--
+		Google wants us to place this snippet "preferably as close to the opening <head> tag as possible, but below any dataLayer declarations."
+		https://support.google.com/tagmanager/answer/6103696
+
+		(By "dataLayer declarations", they mean a GTM specific JS object which we can make part of the partial.)
+	-->
+	{{ partialCached "gtm/head" . }}
+
+	<!--
+		Content Security Policy TODO
+	-->
+	{{/*  {{ partialCached "head/csp" . }}  */}}
+
+	{{/*  TODO author */}}
+	{{/*  <meta name="author" content="">  */}}
+
+	{{ $keywords := delimit .Keywords "," }}
+	{{/*  {{ $keywords := "" }}
+	{{ with .Keywords }}{{ $keywords = delimit . "," }}{{ end }}  */}}
+
+	<!-- Add Tags -->
+	{{ with $keywords }}
+	<meta name="keywords" content="{{ . }}">
+	{{ end }}
+
+	<!--
+		We want robots to index the site and follow links.
+		"max-image-preview:large": We want the maximum size of an image preview for this page in search results to be large.
+		"max-snippet:-1": Google should choose the snippet length that it believes is most effective to help users discover your content and direct users to your site.
+		"max-video-preview:-1": No limit to the length of video previews.
+
+		See also: https://developers.google.com/search/docs/advanced/robots/robots_meta_tag
+	 -->
+	<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+	<meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
+	<!--
+		Progressive Web App TODO
+	-->
+	{{/*  {{ with .Site.GetPage "/manifest.json" }}
+	 <!--
+		Allow users to add the page to their home screen and use it as an app.
+
+		"The only "promise" that you are making by using those tags is that your website can be used navigated without the browser buttons."
+		https://stackoverflow.com/questions/39612354/when-not-to-use-mobile-web-app-capable
+	-->
+  	<meta name="mobile-web-app-capable" content="yes">
+  	<meta name="apple-mobile-web-app-capable" content="yes">
+
+	<link rel="manifest" href="{{ .RelPermalink }}">
+	<meta name="theme-color" content="#fff">
+	{{ end }}  */}}
+
+	<!--
+		Add stylesheets which are links to bundled css.
+	-->
+	{{ partial "head/css" . }}
+
+	<!--
+		Site Icons TODO
+	-->
+	{{/*  <link rel="icon" href="">  */}}
+	{{/*  {{ partialCached "head/icons" . }}  */}}
+
+	<!--
+		Reference related links.
+	-->
+	{{ partial "head/links" . }}
+
+	<!--
+		Schema.org
+		Documentation: https://schema.org/docs/documents.html
+	-->
+	{{ partial "head/schema.org-tags" . }}
+
+	<!--
+		Open Graph protocol
+		We are providing open graph tags.
+		Documentation: https://ogp.me/
+	-->
+	{{ partial "head/open-graph" . }}
+
+	<!--
+		Facebook uses the open graph protocal.
+		Additional tags are included in this partial.
+	-->
+	{{ partial "head/facebook" . }}
+
+	<!--
+		Twitter Card data
+	-->
+	{{ partial "head/twitter" . }}
+
+	<!--
+		Generate the schema graph.
+		In Wordpress, this would be generated by the yoast plug-in.
+		Documentation: https://schema.org/docs/documents.html
+	-->
+	{{ partial "head/schema.org-graph" . }}
+
+	<!--
+		Allow for google to verify your site by setting the respective parameter.
+		TODO: test
+	-->
+	{{- with .Site.Params.googleSiteVerification -}}
+   	 	<meta name="google-site-verification" content="{{ . }}">
+	{{ end }}
+
+	<!--
+		The origin, path, and querystring of the URL are sent as a referrer when the protocol security level stays the same (HTTP→HTTP, HTTPS→HTTPS) or improves (HTTP→HTTPS), but isn't sent to less secure destinations (HTTPS→HTTP).
+	-->
+	<meta name="referrer" content="no-referrer-when-downgrade">
+
+
+	<!-- TODO phase out in favor of JS bundler -->
+	{{ partial "inject/tex" . }}
+
+	<!--
+		DNS prefetch
+	-->
+	{{ partial "head/dns-prefetch" . }}
+</head>

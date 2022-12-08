@@ -1,0 +1,23 @@
+<!--
+	Schema.org
+	Documentation: https://schema.org/docs/documents.html
+-->
+
+<meta itemprop="name" content="{{ partial "seo/title" . }}">
+
+{{ with partial "seo/description" . }}
+	<meta itemprop="description" content="{{ . }}">
+{{ end }}
+
+<meta itemprop="image" content=" ">
+
+<!-- Featured Image -->
+{{/*  TODO featured image  */}}
+{{/*  {{ $featured := partial "img/featured" . -}}  */}}
+{{ $featured := slice -}}
+{{ with $featured }}{{ with .default }}
+	<meta itemprop="image" content="{{ .Permalink }}">
+
+	{{/* TODO maybe use a different one than default?  */}}
+	<meta name="thumbnail" content="{{ .Permalink }}">
+{{ end }}{{ end }}
