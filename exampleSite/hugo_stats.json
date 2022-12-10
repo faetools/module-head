@@ -7,13 +7,16 @@
       "head",
       "header",
       "html",
+      "li",
       "link",
       "meta",
       "p",
       "script",
-      "title"
+      "title",
+      "ul"
     ],
     "classes": [
+      "archive",
       "title"
     ],
     "ids": null

@@ -8,16 +8,24 @@
 -->
 
 <!--
-	og:site_name
-	If your object is part of a larger web site, the name which should be displayed for the overall site, e.g. "IMDb".
+	og:locale
+	The locale these tags are marked up in. Of the format language_TERRITORY. Default is en_US.
 -->
-<meta property="og:site_name" content="{{ .Site.Title }}">
+{{ with .Site.Params.locale }}
+	<meta property="og:locale" content="{{ . }}">
+{{ else }}
+	{{ warnf "No locale defined for language %q." .Lang }}
+{{ end }}
 
 <!--
-	og:url
-	The canonical URL of your object that will be used as its permanent ID in the graph, e.g., "https://www.imdb.com/title/tt0117500/".
+	og:type
+	The type of your object, e.g., "video.movie". Depending on the type you specify, other properties may also be required.
 -->
-<meta property="og:url" content="{{ .Params.canonicalURL | default .Permalink }}">
+{{ if .IsPage }}
+	<meta property="og:type" content="article">
+{{ else }}
+	<meta property="og:type" content="website">
+{{ end }}
 
 <!--
 	og:title
@@ -33,18 +41,42 @@
 <meta property="og:description" content="{{ . }}">
 {{ end }}
 
-{{/*  TODO  */}}
-{{/*  {{ $social := partialCached "get/social" . }}  */}}
-{{ $social := slice }}
+<!--
+	og:url
+	The canonical URL of your object that will be used as its permanent ID in the graph, e.g., "https://www.imdb.com/title/tt0117500/".
+
+	The user can set the canonical URL in the frontmatter, for example when mirroring another page or entire site.
+-->
+<meta property="og:url" content="{{ .Params.canonicalURL | default .Permalink }}">
+
+<!--
+	og:site_name
+	If your object is part of a larger web site, the name which should be displayed for the overall site, e.g. "IMDb".
+-->
+<meta property="og:site_name" content="{{ .Site.Title }}">
+
 
 {{ if .IsPage }}
-	<!-- Article Properties -->
-
 	<!--
-		og:type
-		The type of your object, e.g., "video.movie". Depending on the type you specify, other properties may also be required.
+		Article Properties
+		Documentation: https://ogp.me/#type_article
 	-->
-	<meta property="og:type" content="article">
+
+	{{ with (partialCached "get/social" .) }}{{ with .facebook }}
+		<!--
+			"This tag, and its companion tag “article:author”, are often overlooked but important tags. These will make sure that the publisher and author of the content are displayed and that clicking on them will bring you to the Facebook page for each."
+			Source: https://www.verticalrail.com/kb/using-open-graph-tags-for-sharing/
+		-->
+		<meta property="article:publisher" content="{{ .link }}">
+
+		<!--
+			article:author (profile array)
+			Writers of the article.
+
+			We are assuming that the author is also the site author. We need to change this code for guest posts.
+		-->
+		<meta property="article:author" content="{{ .link }}">
+	{{ end }}{{ end }}
 
 	<!--
 		article:published_time (datetime)
@@ -71,52 +103,26 @@
 	{{ end }}
 
 	<!--
-		article:author (profile array)
-		Writers of the article.
-	-->
-	{{/* TODO author */}}
-	{{/*  <meta property="article:author" content="{{ . }}">  */}}
-
-			{{/*  TODO  */}}
-	{{/*  {{ with $social.facebook }}
-		<meta property="article:publisher" content="{{ .link }}">
-		<meta property="article:author" content="{{ .link }}">
-	{{ end }}  */}}
-
-	<!--
 		article:section (string)
 		A high-level section name, e.g. "Technology".
 	-->
-	{{/* TODO section */}}
-	{{/*  <meta property="article:section" content="{{ . }}">  */}}
+	{{ with .Params.categories }}
+		<meta property="article:section" content="{{ index . 0 }}">
+	{{ end }}
 
+	<!--
+		article:tag (string array)
+		Tag words associated with this article.
+
+		Arrays
+		If a tag can have multiple values, just put multiple versions of the same <meta> tag on your page. The first tag (from top to bottom) is given preference during conflicts.
+	-->
 	{{ range .Keywords }}
-		<!--
-			article:tag (string array)
-			Tag words associated with this article.
-
-			Arrays
-			If a tag can have multiple values, just put multiple versions of the same <meta> tag on your page. The first tag (from top to bottom) is given preference during conflicts.
-		-->
 		<meta property="article:tag" content="{{ . }}">
 	{{ end }}
-{{ else }}
-	<meta property="og:type" content="website">
 {{ end }}
 
-<!--
-	og:locale
-	The locale these tags are marked up in. Of the format language_TERRITORY. Default is en_US.
--->
-{{ with .Site.Params.locale }}
-<meta property="og:locale" content="{{ . }}">
-{{ else }}
-{{/* TODO {{ errorf "No locale defined for language %q." .Lang }}  */}}
-{{ end }}
-
-{{/*  TODO featured image  */}}
-{{/*  {{ $featured := partial "img/featured" . -}}  */}}
-{{ $featured := slice -}}
+{{ $featured := partialCached "img/featured" . . -}}
 {{ $verbose := false -}}
 
 <!--

@@ -1,6 +1,4 @@
-{{/*  TODO featured image  */}}
-{{/*  {{ $featured := partial "img/featured" . -}}  */}}
-{{ $featured := slice -}}
+{{ $featured := partial "img/featured" . -}}
 {{ if and $featured $featured.twitter }}
 	<!--
 		twitter:card
@@ -37,17 +35,19 @@
 {{ $social := slice }}
 {{ $verbose := false }}
 {{ with $social }}{{ with .twitter }}
+	{{ if (eq .Site.Author .Author) }}
+		<!--
+			@username for the content creator / author.
+		-->
+		<meta name="twitter:creator" content="@{{ .id }}">
+	{{ else }}
+		{{ errorf "Page author (%s) is not equal to site author (%s), find a way to attribute creator on twitter." .Author .Site.Author }}
+	{{ end }}
+
 	<!--
 		The Twitter @username the card should be attributed to.
 	-->
 	<meta name="twitter:site" content="@{{ .id }}">
-
-	{{ if (eq .Site.Author .Author) }}
-		<!-- @username for the content creator / author. -->
-		<meta name="twitter:creator" content="@{{ . }}">
-	{{ else }}
-		{{ errorf "Page author (%s) is not equal to site author (%s), find a way to attribute creator on twitter." .Author .Site.Author }}
-	{{ end }}
 {{ end }}{{ end }}
 
 <!-- Featured Image for Twitter. -->
@@ -60,7 +60,7 @@
 	<!--
 		A text description of the image conveying the essential nature of an image to users who are visually impaired. Maximum 420 characters.
 		TODO something better than the title
-		-->
+	-->
 	<meta name="twitter:image:alt" content="{{ $.Title }}">
 
 	{{ if $verbose }}
@@ -73,7 +73,16 @@
 	<meta name="twitter:image:height" content="{{ .Height }}">
 {{ end }}{{ end }}
 
+{{ $labelNum := 0 }}
+
+{{ with .Param "author.displayName" }}
+	{{ $labelNum = $labelNum | add 1 }}
+	<meta name="twitter:label{{ $labelNum }}" content="{{ T "Written by" }}" />
+	<meta name="twitter:data{{ $labelNum }}" content="{{ . }}" />
+{{ end }}
+
 {{ with .ReadingTime }}
-	<meta name="twitter:label1" content="Est. reading time">
-	<meta name="twitter:data1" content="{{ . }} minutes">
+	{{ $labelNum = $labelNum | add 1 }}
+	<meta name="twitter:label{{ $labelNum }}" content="{{ T "Est. reading time" }}">
+	<meta name="twitter:data{{ $labelNum }}" content="{{ . }} {{ T "minutes" . }}">
 {{ end }}

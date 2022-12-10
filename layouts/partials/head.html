@@ -29,6 +29,19 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 
 	<!--
+		We want robots to index the site and follow links.
+		"max-image-preview:large": We want the maximum size of an image preview for this page in search results to be large.
+		"max-snippet:-1": Google should choose the snippet length that it believes is most effective to help users discover your content and direct users to your site.
+		"max-video-preview:-1": No limit to the length of video previews.
+
+		See also: https://developers.google.com/search/docs/advanced/robots/robots_meta_tag
+
+		TODO robots module with partial for this and also defining how the robots.txt looks like
+	 -->
+	<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+	<meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
+	<!--
 		Define the title that appears in the browser tab and search results.
 		This is the only tag that is actually mandatory.
 		TODO allow override via the seo module.
@@ -43,6 +56,15 @@
 	{{- end }}
 
 	<!--
+		NOTE: We don't use meta keywords anymore, e.g. something like this:
+		<meta name="keywords" content="seo, search engine optimization"/>
+		See: https://ahrefs.com/blog/meta-keywords/
+	-->
+
+	{{/*  TODO author, esp. on blog posts */}}
+	{{/*  <meta name="author" content="Mark Rösler" />  */}}
+
+	<!--
 		Google wants us to place this snippet "preferably as close to the opening <head> tag as possible, but below any dataLayer declarations."
 		https://support.google.com/tagmanager/answer/6103696
 
@@ -51,32 +73,54 @@
 	{{ partialCached "gtm/head" . }}
 
 	<!--
-		Content Security Policy TODO
+		Reference related links.
 	-->
-	{{/*  {{ partialCached "head/csp" . }}  */}}
+	{{ partial "head/links" . }}
 
-	{{/*  TODO author */}}
-	{{/*  <meta name="author" content="">  */}}
+	{{/*
+		TODO these were on some pages on AGL:
+		<link rel="preload" href="https://fonts.googleapis.com/css?family=Roboto%3A300%2C400%2C400italic%2C700%2C900%7CRoboto%3A300%2C400italic%2C600italic%2C700italic%2C400%2C600%2C700&#038;display=swap" data-rocket-async="style" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+		<link rel="preload" href="https://fonts.googleapis.com/css?family=Roboto%3A300%2C400italic%2C600italic%2C700italic%2C400%2C600%2C700%7CRoboto%3A300%2C400%2C400italic%2C700%2C900&#038;display=swap" data-rocket-async="style" as="style" onload="this.onload=null;this.rel='stylesheet'" />
 
-	{{ $keywords := delimit .Keywords "," }}
-	{{/*  {{ $keywords := "" }}
-	{{ with .Keywords }}{{ $keywords = delimit . "," }}{{ end }}  */}}
+		these in a noscript tag:
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto%3A300%2C400italic%2C600italic%2C700italic%2C400%2C600%2C700%7CRoboto%3A300%2C400%2C400italic%2C700%2C900&#038;display=swap" />
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto%3A300%2C400%2C400italic%2C700%2C900%7CRoboto%3A300%2C400italic%2C600italic%2C700italic%2C400%2C600%2C700&#038;display=swap" />
 
-	<!-- Add Tags -->
-	{{ with $keywords }}
-	<meta name="keywords" content="{{ . }}">
-	{{ end }}
+		TODO
+		- check if fonts are properly displayed despite removing these because we have post-css
+		- check how to load them if not
+	 */}}
 
 	<!--
-		We want robots to index the site and follow links.
-		"max-image-preview:large": We want the maximum size of an image preview for this page in search results to be large.
-		"max-snippet:-1": Google should choose the snippet length that it believes is most effective to help users discover your content and direct users to your site.
-		"max-video-preview:-1": No limit to the length of video previews.
+		Add stylesheets which are links to bundled css.
+	-->
+	{{ partial "head/css" . }}
 
-		See also: https://developers.google.com/search/docs/advanced/robots/robots_meta_tag
-	 -->
-	<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-	<meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+	<!--
+		Open Graph protocol
+		We are providing open graph tags.
+		Documentation: https://ogp.me/
+	-->
+	{{ partial "head/open-graph" . }}
+
+	<!--
+		Facebook uses the open graph protocal.
+		Additional tags are included in this partial.
+	-->
+	{{ partial "head/facebook" . }}
+
+	<!--
+		Twitter Card data
+	-->
+	{{ partial "head/twitter" . }}
+
+	<!--
+		Content Security Policy TODO
+	-->
+	{{ if templates.Exists "head/csp" }}
+	{{ partialCached "head/csp" . }}
+	{{ end }}
+
 
 	<!--
 		Progressive Web App TODO
@@ -96,44 +140,16 @@
 	{{ end }}  */}}
 
 	<!--
-		Add stylesheets which are links to bundled css.
-	-->
-	{{ partial "head/css" . }}
-
-	<!--
 		Site Icons TODO
 	-->
 	{{/*  <link rel="icon" href="">  */}}
 	{{/*  {{ partialCached "head/icons" . }}  */}}
 
 	<!--
-		Reference related links.
-	-->
-	{{ partial "head/links" . }}
-
-	<!--
 		Schema.org
 		Documentation: https://schema.org/docs/documents.html
 	-->
 	{{ partial "head/schema.org-tags" . }}
-
-	<!--
-		Open Graph protocol
-		We are providing open graph tags.
-		Documentation: https://ogp.me/
-	-->
-	{{ partial "head/open-graph" . }}
-
-	<!--
-		Facebook uses the open graph protocal.
-		Additional tags are included in this partial.
-	-->
-	{{ partial "head/facebook" . }}
-
-	<!--
-		Twitter Card data
-	-->
-	{{ partial "head/twitter" . }}
 
 	<!--
 		Generate the schema graph.
@@ -155,12 +171,11 @@
 	-->
 	<meta name="referrer" content="no-referrer-when-downgrade">
 
-
 	<!-- TODO phase out in favor of JS bundler -->
 	{{ partial "inject/tex" . }}
 
 	<!--
-		DNS prefetch
+		DNS prefetch TODO improve
 	-->
 	{{ partial "head/dns-prefetch" . }}
 </head>
