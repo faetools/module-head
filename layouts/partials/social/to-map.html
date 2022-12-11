@@ -3,6 +3,7 @@
 */}}
 
 {{ $social := newScratch }}
+{{ $social.Set "links" . }}
 
 {{ range $i, $link := . }}
 	{{ $s := newScratch }}

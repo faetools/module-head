@@ -161,6 +161,11 @@
 	{{ partial "head/schema-graph" . }}
 
 	<!--
+		DNS prefetch
+	-->
+	{{ partial "head/dns-prefetch" . }}
+
+	<!--
 		Allow for google to verify your site by setting the respective parameter.
 		TODO: test
 	-->
@@ -175,9 +180,4 @@
 
 	<!-- TODO phase out in favor of JS bundler -->
 	{{ partial "inject/tex" . }}
-
-	<!--
-		DNS prefetch TODO improve
-	-->
-	{{ partial "head/dns-prefetch" . }}
 </head>

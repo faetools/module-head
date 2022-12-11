@@ -710,8 +710,8 @@
 {{/*
 	sameAs: An array of URLs representing declared social/authoritative profiles of the organization (e.g., a Wikipedia page, or Facebook profile).
 */}}
-{{ with (partialCached "get/social" . .Lang) }}{{ range .byWeight }}
-	{{ $org.Add "sameAs" (slice .link) }}
+{{ with (partialCached "get/social" . .Lang) }}{{ range .links }}
+	{{ $org.Add "sameAs" . }}
 {{ end }}{{ end }}
 
 {{ $schema.Add "@graph" $org.Values }}
@@ -726,4 +726,4 @@
 
 
 {{/* Write schema graph. */}}
-<script type="application/ld+json">{{ $schema.Values | jsonify (dict "prefix" " " "indent" "  ") | safeJS }}</script>
+<script type="application/ld+json">{{ $schema.Values | jsonify | safeJS }}</script>

@@ -11,3 +11,7 @@ featuredMedia:
 ---
 
 This is a post!
+
+The home page is [here]({{< relref "/" >}}) or [here]({{< ref "/" >}}).
+
+You can search many things on [duckduckgo](https://duckduckgo.com/).
