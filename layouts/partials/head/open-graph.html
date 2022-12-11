@@ -37,17 +37,15 @@
 	og:description
 	A one to two sentence description of your object.
 -->
-{{ with partial "seo/description" . }}
+{{ with partialCached "seo/description" . . }}
 <meta property="og:description" content="{{ . }}">
 {{ end }}
 
 <!--
 	og:url
 	The canonical URL of your object that will be used as its permanent ID in the graph, e.g., "https://www.imdb.com/title/tt0117500/".
-
-	The user can set the canonical URL in the frontmatter, for example when mirroring another page or entire site.
 -->
-<meta property="og:url" content="{{ .Params.canonicalURL | default .Permalink }}">
+<meta property="og:url" content="{{ .Permalink }}">
 
 <!--
 	og:site_name
@@ -56,13 +54,18 @@
 <meta property="og:site_name" content="{{ .Site.Title }}">
 
 
+{{ $authorFB := dict }}
+{{ with partialCached "get/author" . . }}{{ with .social }}{{ with .facebook }}
+	{{ $authorFB = . }}
+{{ end }}{{ end }}{{ end }}
+
 {{ if .IsPage }}
 	<!--
 		Article Properties
 		Documentation: https://ogp.me/#type_article
 	-->
 
-	{{ with (partialCached "get/social" .) }}{{ with .facebook }}
+	{{ with (partialCached "get/social" . .Lang) }}{{ with .facebook }}
 		<!--
 			"This tag, and its companion tag “article:author”, are often overlooked but important tags. These will make sure that the publisher and author of the content are displayed and that clicking on them will bring you to the Facebook page for each."
 			Source: https://www.verticalrail.com/kb/using-open-graph-tags-for-sharing/
@@ -72,10 +75,12 @@
 		<!--
 			article:author (profile array)
 			Writers of the article.
-
-			We are assuming that the author is also the site author. We need to change this code for guest posts.
 		-->
-		<meta property="article:author" content="{{ .link }}">
+		{{ with $authorFB }}
+			<meta property="article:author" content="{{ .link }}">
+		{{ else }}
+			<meta property="article:author" content="{{ .link }}">
+		{{ end }}
 	{{ end }}{{ end }}
 
 	<!--
@@ -122,14 +127,13 @@
 	{{ end }}
 {{ end }}
 
-{{ $featured := partialCached "img/featured" . . -}}
 {{ $verbose := false -}}
 
 <!--
 	Featured image
 	We choose the image dimensions preferred by facebook.
 -->
-{{ with $featured }}{{ with .facebook }}
+{{ with partialCached "img/featured" . . }}{{ with .facebook }}
 	<!--
 		og:image
 		An image URL which should represent your object within the graph.
@@ -169,11 +173,11 @@
 		A MIME type for this image.
 	-->
 	<meta property="og:image:type" content="{{ .MediaType }}">
+{{ end }}
 
 	<!--
 		og:image:alt
 		A description of what is in the image (not a caption). If the page specifies an og:image it should specify og:image:alt.
-		TODO do better than the title
 	-->
-	<meta property="og:image:alt" content="{{ $.Title }}">
-{{ end }}{{ end }}
+	<meta property="og:image:alt" content="{{ .alt }}">
+{{ end }}

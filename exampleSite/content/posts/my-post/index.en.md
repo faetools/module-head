@@ -1,9 +1,6 @@
 ---
 title: My Post
-author:
-  givenName: John
-  familyName: Doe
-  displayName: Jane Doe
+author: Jane Doe
 categories:
 - cats
 - dogs

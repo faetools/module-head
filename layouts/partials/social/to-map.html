@@ -1,0 +1,47 @@
+{{/*
+	This partial transforms a list of social media links into a map so we can easily get the ID, link and weight.
+*/}}
+
+{{ $social := newScratch }}
+
+{{ range $i, $link := . }}
+	{{ $s := newScratch }}
+
+	{{ $url := urls.Parse $link }}
+
+	{{/* Extract the ID out of the link */}}
+	{{ $id := $url.Path |
+		strings.TrimSuffix "/" |
+		replaceRE `^.*\/` "" }}
+
+	{{/* Get the name of the service */}}
+	{{ $name := $url.Host |
+		replaceRE `^(www\.|api\.|)` "" |
+		replaceRE `\..*$` "" |
+		title }}
+
+	{{/* Transform the names of special cases */}}
+	{{ if eq $name "Linkedin" }}{{ $name = "LinkedIn" }}{{ end }}
+	{{ if eq $name "Github" }}{{ $name = "GitHub" }}{{ end }}
+	{{ if eq $name "Whatsapp" }}{{ $name = "WhatsApp" }}{{ end }}
+
+
+	{{ if eq $name "WhatsApp" }}
+		{{ warnf "TODO: smart implementation of WhatsApp" }}
+		{{/*  {{ $source := $.Permalink | querify "source" }}
+		<!-- TODO i18n -->
+		{{ $text := printf "Hi, I was just looking at %s. I wanted to send you this message: " $.Permalink | querify "text" | replaceRE "\\+" "%20" }}
+		{{ $link = printf "%s&%s&%s" $link $text $source }}  */}}
+	{{ end }}
+
+	{{ $s.Set "id" $id }}
+	{{ $s.Set "name" $name }}
+	{{ $s.Set "link" $link }}
+	{{ $s.Set "weight" (add $i 1) }}
+
+	{{ $social.Add "byWeight" (slice $s.Values) }}
+	{{ $social.Set $name $s.Values }}
+	{{ $social.Set (lower $name) $s.Values }}
+{{ end }}
+
+{{ return $social.Values }}

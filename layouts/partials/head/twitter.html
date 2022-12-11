@@ -1,4 +1,4 @@
-{{ $featured := partial "img/featured" . -}}
+{{ $featured := partialCached "img/featured" . . -}}
 {{ if and $featured $featured.twitter }}
 	<!--
 		twitter:card
@@ -30,11 +30,7 @@
 	<meta name="twitter:description" content="{{ . }}">
 {{ end }}
 
-{{/*  TODO  */}}
-{{/*  {{ $social := partialCached "get/social" . }}  */}}
-{{ $social := slice }}
-{{ $verbose := false }}
-{{ with $social }}{{ with .twitter }}
+{{ with partialCached "get/social" . .Lang }}{{ with .twitter }}
 	{{ if (eq .Site.Author .Author) }}
 		<!--
 			@username for the content creator / author.
@@ -59,10 +55,10 @@
 
 	<!--
 		A text description of the image conveying the essential nature of an image to users who are visually impaired. Maximum 420 characters.
-		TODO something better than the title
 	-->
-	<meta name="twitter:image:alt" content="{{ $.Title }}">
+	<meta name="twitter:image:alt" content="{{ $featured.alt }}">
 
+	{{ $verbose := false }}
 	{{ if $verbose }}
 		<meta name="twitter:image:url" content="{{ .Permalink }}">
 		<meta name="twitter:image:secure_url" content="{{ .Permalink }}">

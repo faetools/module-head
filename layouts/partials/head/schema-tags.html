@@ -9,14 +9,8 @@
 	<meta itemprop="description" content="{{ . }}">
 {{ end }}
 
-
-
-
 <!-- Featured Image -->
-{{/*  TODO featured image  */}}
-{{/*  {{ $featured := partial "img/featured" . -}}  */}}
-{{ $featured := slice -}}
-{{ with $featured }}{{ with .default }}
+{{ with partialCached "img/featured" . . }}{{ with .default }}
 	<meta itemprop="image" content="{{ .Permalink }}">
 
 	{{/* TODO maybe use a different one than default?  */}}

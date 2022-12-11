@@ -1,5 +1,5 @@
 title: Example Head Site
-baseURL: https://www.example.com
+baseURL: https://www.example.com/
 module:
   imports:
     - path: github.com/faetools/module-head
@@ -7,8 +7,34 @@ build:
   writeStats: true
 # TODO user defines locale, then we extract the language
 defaultContentLanguage: en
+params:
+  logo:
+    - example-logo.jpg
+  social:
+    - http://instagram.com/authenticgermanlearning/
+    - https://www.linkedin.com/company/AuthenticGermanLearning
+    - https://www.pinterest.de/authenticgermanlearning/
+    - https://www.youtube.com/c/AuthenticGermanLearning
+    - https://www.facebook.com/AuthenticGermanLearning/
+    - https://twitter.com/AuthGerLearning
+  authors:
+    - name: Nikola Tesla
+      email: nikol.tesla@protonmail.com
+    - givenName: John
+      familyName: Doe
+      displayName: Jane Doe
+      description: "John is a very good fellow."
+      image: Jane Doe.jpeg
+      social:
+        - https://www.facebook.com/notarealprofile/
+      sites:
+        - https://www.example.com/
+      url:
+        - https://www.example.com/author/mark/ # TODO auto generate taxonomy
 languages:
   en:
     locale: en_US
+    description: My awesome website!
   de:
     locale: de_DE
+    description: Meine tolle Webseite!

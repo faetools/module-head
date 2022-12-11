@@ -1,24 +1,8 @@
-{{ $author := newScratch }}
+{{ $author := dict }}
+{{ $authors := partialCached "get/site-authors" site site }}
 
-{{ with .Param "author" }}
-	{{ with .displayName }}
-		{{ $author.Set "displayName" . }}
-		{{ $author.Set "fullName" . }}
-	{{ end }}
-	{{/*  TODO else construct out of first name and last name  */}}
+{{ with .Params.author }}{{ with index $authors . }}
+	{{ $author = . }}
+{{ end }}{{ end }}
 
-	{{ with .id }}
-		{{ $author.Set "id" . }}
-	{{ else }}
-		<!--{{/*
-			According to the following, we shouldn't use a hash but we will since we don't have something better.
-			"Note that the {{ID}} component should not reveal personally identifiable or sensitive information (e.g., avoid using a username or email address, or hash+salt these values)."
-			Source: https://developer.yoast.com/features/schema/pieces/person/
-
-			TODO seed the hash with the email instead
-		*/}}-->
-		{{ $author.Set "id" (md5 ($author.Get "displayName")) }}
-	{{ end }}
-{{ end }}
-
-{{ return $author.Values }}
+{{ return $author }}
