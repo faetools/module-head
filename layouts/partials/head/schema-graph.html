@@ -108,7 +108,9 @@
 	{{ $authorID = printf  "%s#/schema/person/%s" $baseURL .id }}
 	{{ $author.Set "@id" $authorID }}
 
-	{{/* name: The full name of the Person. */}}
+	{{/*
+		name: The full name of the Person.
+	*/}}
 	{{ $authorName = .fullName }}
 	{{ $author.Set "name" .fullName }}
 
@@ -153,7 +155,7 @@
 			@id: The fully-qualified, absolute URL of the image file (e.g., https://www.example.com/images/cat.jpg?size=large).
 
 			However, in practice Yoast does just appends '#/schema/person/image/' to the URL of the site.
-			*/}}
+		*/}}
 		{{ $img.Set "@id" (print $baseURL "#/schema/person/image/") }}
 
 		{{/*
@@ -425,7 +427,9 @@
 	{{ $read := newScratch }}
 	{{ $read.Set "@type" "ReadAction" }}
 
-	{{/* target: The unmodified canonical URL of the page. */}}
+	{{/*
+		target: The unmodified canonical URL of the page.
+	*/}}
 	{{ $read.Add "target" (slice .Permalink) }}
 
 	{{ $webpage.Add "potentialAction" (slice $read.Values) }}
@@ -590,7 +594,7 @@
 	) }}
 
 
-	{{ $website.Add "potentialAction" (slice $search.Values) }}  */}}
+	{{ $website.Add "potentialAction" (slice $search.Values) }}
 {{ end }}
 
 {{/*
