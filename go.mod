@@ -4,6 +4,6 @@ go 1.19
 
 require (
 	github.com/faetools/module-gtm v0.0.0-20221207225215-d36560eac21c // indirect
-	github.com/faetools/module-images v0.0.0-20221212172517-a3812504331e // indirect
-	github.com/faetools/module-katex v0.0.0-20221207225115-c5e6ca76f0c0 // indirect
+	github.com/faetools/module-images v0.0.0-20221217010134-6775e14d90f4 // indirect
+	github.com/faetools/module-katex v0.0.0-20221214225153-1d98aa60a1f8 // indirect
 )
