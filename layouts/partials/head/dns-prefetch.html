@@ -8,7 +8,6 @@
 	{{ $urls = $urls | append . }}
 {{ end }}{{ end }}
 
-{{/*  {{ range findRE `<a [^>]*href="[^"]*` .Content | TODO append .Site.Params.social -}}  */}}
 {{ range $urls -}}
 	{{ $url := . | replaceRE `<a [^>]*href=.` "" | urls.Parse }}
 
