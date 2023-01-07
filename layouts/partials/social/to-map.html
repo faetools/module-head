@@ -1,5 +1,6 @@
 {{/*
 	This partial transforms a list of social media links into a map so we can easily get the ID, link and weight.
+	TODO its own module
 */}}
 
 {{ $social := newScratch }}
@@ -21,11 +22,16 @@
 		replaceRE `\..*$` "" |
 		title }}
 
+	{{ $icon := printf "fab fa-%s" (lower $name) }} }}
+
 	{{/* Transform the names of special cases */}}
 	{{ if eq $name "Linkedin" }}{{ $name = "LinkedIn" }}{{ end }}
 	{{ if eq $name "Github" }}{{ $name = "GitHub" }}{{ end }}
 	{{ if eq $name "Whatsapp" }}{{ $name = "WhatsApp" }}{{ end }}
-
+	{{ if in $link "www.facebook.com/groups/" }}
+		{{ $name = "Facebook Group" }}
+		{{ $icon = "fa fa-users" }}
+	{{ end }}
 
 	{{ if eq $name "WhatsApp" }}
 		{{ warnf "TODO: smart implementation of WhatsApp" }}
@@ -38,6 +44,7 @@
 	{{ $s.Set "id" $id }}
 	{{ $s.Set "name" $name }}
 	{{ $s.Set "link" $link }}
+	{{ $s.Set "icon_class" $icon }}}
 	{{ $s.Set "weight" (add $i 1) }}
 
 	{{ $social.Add "byWeight" (slice $s.Values) }}
