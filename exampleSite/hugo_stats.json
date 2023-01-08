@@ -17,6 +17,7 @@
     ],
     "classes": [
       "archive",
+      "external",
       "title"
     ],
     "ids": null
