@@ -51,7 +51,7 @@
 		Provide a short description of the page. In some situations, this description is used in the snippet shown in search results.
 	-->
 	{{- with partialCached "seo/description" . . | default .Site.Params.description }}
-	<meta name="description" content="{{ . }}" />
+	<meta name="description" content="{{ . | plainify }}" />
 	{{- end }}
 
 	<!--
