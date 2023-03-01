@@ -1,5 +1,5 @@
 # github.com/faetools/module-katex v0.0.0-20230226111924-a0ebcdf6eec3
 # github.com/faetools/module-css-bundler v0.0.0-20230225144820-989aba783891
 # github.com/faetools/module-gtm v0.0.0-20221207225215-d36560eac21c
-# github.com/faetools/module-images v0.0.0-20230224223336-7abf2a60298b
+# github.com/faetools/module-images v0.0.0-20230301104100-4853f3d459a1
 # github.com/faetools/module-render-link v0.0.0-20230224105633-e68506c98007
