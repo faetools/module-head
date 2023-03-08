@@ -3,5 +3,5 @@
 # github.com/faetools/module-gtm v0.0.0-20230303175955-b6ac3641ffed
 # github.com/faetools/module-images v0.0.0-20230304165654-fabaf06705e9
 # github.com/faetools/module-render-link v0.0.0-20230303175920-87e1d887419e
-# github.com/faetools/module-social v0.0.0-20230308185710-d800e2e8d7f4
-# github.com/faetools/font-font-awesome v0.0.0-20230308185656-8ad9b9b36699
+# github.com/faetools/module-social v0.0.0-20230308190629-01dcb6ab3928
+# github.com/faetools/font-font-awesome v0.0.0-20230308190616-ce40e10be821
