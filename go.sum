@@ -4,5 +4,5 @@ github.com/faetools/module-images v0.0.0-20230304165654-fabaf06705e9 h1:CU8F+sj3
 github.com/faetools/module-images v0.0.0-20230304165654-fabaf06705e9/go.mod h1:hiZUomUY+Ml3Wc+gJicOIADLcMzG2/Ysf85TFS0r9ak=
 github.com/faetools/module-katex v0.0.0-20230303175902-e2f24680abe7 h1:XgGbBMifP5yplmp3XMwMt34lJUCk2IfHZZatKHWhK8k=
 github.com/faetools/module-katex v0.0.0-20230303175902-e2f24680abe7/go.mod h1:fEasqp4+AvqLDKKzy6TiLpw8iNZx8QfEQnqF2z6Qlmk=
-github.com/faetools/module-social v0.0.0-20230305232759-ad60efdc32d5 h1:WuYAUJfqBkGnQChVQs0dEgtbNCOkG7jYIDx2n/cTdG8=
-github.com/faetools/module-social v0.0.0-20230305232759-ad60efdc32d5/go.mod h1:rv5csTsda3dNHoLgYu4w+gvAP8AEvP/XxnmRnBHz7Rc=
+github.com/faetools/module-social v0.0.0-20230308185710-d800e2e8d7f4 h1:+pyfZkqwtEnp12Bzq7PMli/g7Rms23OfWKkeZ6s0Wu8=
+github.com/faetools/module-social v0.0.0-20230308185710-d800e2e8d7f4/go.mod h1:lcFzsHBEXe54rh/VgPx2jLo9eRgPrO/jUebKl3i9S98=

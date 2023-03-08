@@ -6,5 +6,5 @@ require (
 	github.com/faetools/module-gtm v0.0.0-20230303175955-b6ac3641ffed // indirect
 	github.com/faetools/module-images v0.0.0-20230304165654-fabaf06705e9 // indirect
 	github.com/faetools/module-katex v0.0.0-20230303175902-e2f24680abe7 // indirect
-	github.com/faetools/module-social v0.0.0-20230305232759-ad60efdc32d5 // indirect
+	github.com/faetools/module-social v0.0.0-20230308185710-d800e2e8d7f4 // indirect
 )
