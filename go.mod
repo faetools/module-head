@@ -4,7 +4,7 @@ go 1.20
 
 require (
 	github.com/faetools/module-gtm v0.0.0-20230303175955-b6ac3641ffed // indirect
-	github.com/faetools/module-images v0.0.0-20230309225537-e2ade8ac001b // indirect
-	github.com/faetools/module-katex v0.0.0-20230303175902-e2f24680abe7 // indirect
-	github.com/faetools/module-social v0.0.0-20230308190629-01dcb6ab3928 // indirect
+	github.com/faetools/module-images v0.0.0-20230319102833-5be9421ad4c2 // indirect
+	github.com/faetools/module-katex v0.0.0-20230319102759-40d73f84f97b // indirect
+	github.com/faetools/module-social v0.0.0-20230319102744-dae9cb324050 // indirect
 )
