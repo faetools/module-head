@@ -1,8 +1,11 @@
+github.com/faetools/font-font-awesome v0.0.0-20230625035331-11487f3a4d6b/go.mod h1:nZShlQ2qW/AED59+ZXj6tfMdeWXgPUHJ6ww5t5w0nT8=
+github.com/faetools/module-css-bundler v0.0.0-20230606175857-db8e9ecb90ee/go.mod h1:OHlXHDVSwAnDaIvg8L4EFzMBk6TC8tO7E0AJW7tHyEs=
 github.com/faetools/module-gtm v0.0.0-20230303175955-b6ac3641ffed h1:sBkv4R6r48/8aGJNg23ykbbMigfw+YLv+4HlzrbyZHc=
 github.com/faetools/module-gtm v0.0.0-20230303175955-b6ac3641ffed/go.mod h1:+aHdRn4l0PeCQtEwpmylgqxjBSuLgEPtelzffp+VudM=
-github.com/faetools/module-images v0.0.0-20230605223527-0310a422f607 h1:t5ZccTqylXq5OLoPlDvU3y8L/IDfDw4MXNQbqRTxz7k=
-github.com/faetools/module-images v0.0.0-20230605223527-0310a422f607/go.mod h1:LK+GHIDA/xqiZSGcJUQV8LHF7DCLPyyje9ZG1M0ugUo=
-github.com/faetools/module-katex v0.0.0-20230606175959-bd8dbce0c240 h1:X4QTmU1jLP8V5ogHbxnvaD9pxzsVBZCO+9PxL0PBKqU=
-github.com/faetools/module-katex v0.0.0-20230606175959-bd8dbce0c240/go.mod h1:gQbDHgA+xXYUziLr3QqHUAR4i3J0IlApGegOb9steiE=
-github.com/faetools/module-social v0.0.0-20230621212620-4d227bc617c2 h1:AgzBswGhJPtaxYPN24EM6YDSg/si4zMfFFe6mfsg010=
-github.com/faetools/module-social v0.0.0-20230621212620-4d227bc617c2/go.mod h1:hksbPowmtAhex8HRd//nOKL9lWLbG66MVLCuSSH8H1Q=
+github.com/faetools/module-images v0.0.0-20230625035425-4bee33dbd22d h1:eOC6wlnlSEpN3t1EM/SlE4WwqfeQg91BVW3VoducOB0=
+github.com/faetools/module-images v0.0.0-20230625035425-4bee33dbd22d/go.mod h1:LK+GHIDA/xqiZSGcJUQV8LHF7DCLPyyje9ZG1M0ugUo=
+github.com/faetools/module-katex v0.0.0-20230625035351-37d2eaa0a25a h1:SnQ8Pwrpe4WlEMEcRqymy/hcts41AffjAXhWxUTMlz8=
+github.com/faetools/module-katex v0.0.0-20230625035351-37d2eaa0a25a/go.mod h1:gQbDHgA+xXYUziLr3QqHUAR4i3J0IlApGegOb9steiE=
+github.com/faetools/module-render-link v0.0.0-20230605223341-82ca17395a44/go.mod h1:rZVU3qp8+naEQmn2fka6ZESfjvpjc/y4OHMbJ27q+A8=
+github.com/faetools/module-social v0.0.0-20230625035338-ed7e6f6afe49 h1:36JVReybAh3ojXmy13+qgQvCOD6f+DRcb9NIn5Uc5HQ=
+github.com/faetools/module-social v0.0.0-20230625035338-ed7e6f6afe49/go.mod h1:oEchJgPh9DatDMHUVKnPVrxW5GmUxCkl8UxBt3WSAho=
