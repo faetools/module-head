@@ -149,10 +149,8 @@
 
 	{{ with partial "img/find-cached" (dict "ImageName" . "Page" site.Home) }}
 	{{ with partial "img/compress-cached" . | resources.Copy $imgName }}
-
 		{{ $img := newScratch }}
 		{{ $img.Set "@type" "ImageObject" }}
-
 
 		{{/*
 			@id: The fully-qualified, absolute URL of the image file (e.g., https://www.example.com/images/cat.jpg?size=large).
