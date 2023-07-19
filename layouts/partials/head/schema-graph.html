@@ -145,11 +145,14 @@
 		image: An array of references-by-ID to ImageObject nodes which represent the person.
 	*/}}
 	{{ with .image }}
-		{{ $imgName := . | strings.TrimSuffix (path.Ext .) | urlize }}
+		{{ $imgName := . | urlize }}
 
-	{{ with partial "img/get" (dict "Path" . "Page" site.Home "Name" $imgName) }}{{ with index . 0 }}
+	{{ with partial "img/find-cached" (dict "ImageName" . "Page" site.Home) }}
+	{{ with partial "img/compress-cached" . | resources.Copy $imgName }}
+
 		{{ $img := newScratch }}
 		{{ $img.Set "@type" "ImageObject" }}
+
 
 		{{/*
 			@id: The fully-qualified, absolute URL of the image file (e.g., https://www.example.com/images/cat.jpg?size=large).
