@@ -23,13 +23,16 @@ github.com/faetools/module-images v0.0.0-20230811150504-b43f77b444a1/go.mod h1:z
 github.com/faetools/module-images v0.0.0-20230815142453-bf5f8b19524b/go.mod h1:2sFl2iVtocqLQOWq5A6S4OqHFeHs6o4y62z9zeYJZ1Y=
 github.com/faetools/module-images v0.0.0-20230815145805-6c61bd571f52/go.mod h1:2sFl2iVtocqLQOWq5A6S4OqHFeHs6o4y62z9zeYJZ1Y=
 github.com/faetools/module-images v0.0.0-20230816214058-f2c4481c0607/go.mod h1:JkPENGrbRg94EXwo00x/O/7zX/9UBrZmahqAsmpQ7fg=
+github.com/faetools/module-images v0.0.0-20230825170554-a9ca409b0573/go.mod h1:JkPENGrbRg94EXwo00x/O/7zX/9UBrZmahqAsmpQ7fg=
 github.com/faetools/module-katex v0.0.0-20230625035351-37d2eaa0a25a/go.mod h1:gQbDHgA+xXYUziLr3QqHUAR4i3J0IlApGegOb9steiE=
 github.com/faetools/module-katex v0.0.0-20230731225955-34ae53f39c9e/go.mod h1:gQbDHgA+xXYUziLr3QqHUAR4i3J0IlApGegOb9steiE=
 github.com/faetools/module-katex v0.0.0-20230804235744-c3373d3d386e/go.mod h1:ZQEIy7ly6IgIjtEmQTARCRHAcNb9LkO62XCcGbMQWdM=
 github.com/faetools/module-katex v0.0.0-20230806160851-b2265dca3205/go.mod h1:MPzu3ymnnrpGJSNGLqgYbKBTaJRil2CaGZttzo6TFoQ=
 github.com/faetools/module-katex v0.0.0-20230816214007-28eec5c01b29/go.mod h1:XxQGdRjmGf9UEzf28fxbv6uAQluRLplgjhm+RZ6crsM=
+github.com/faetools/module-katex v0.0.0-20230825170918-50b9e8e43b72/go.mod h1:XxQGdRjmGf9UEzf28fxbv6uAQluRLplgjhm+RZ6crsM=
 github.com/faetools/module-social v0.0.0-20230625035338-ed7e6f6afe49/go.mod h1:oEchJgPh9DatDMHUVKnPVrxW5GmUxCkl8UxBt3WSAho=
 github.com/faetools/module-social v0.0.0-20230731225939-035744581125/go.mod h1:Z0y9mAMtQiov394Lax6aOQbxVFQgmC01C6ydo0lUmxM=
 github.com/faetools/module-social v0.0.0-20230804235728-cc7da432461a/go.mod h1:JIWFdgy8zlco5euIM9CXun+ggh3/NH4OeoxLuqR+OGs=
 github.com/faetools/module-social v0.0.0-20230806160836-46b3f9d02d3b/go.mod h1:lSvWWOjs1yO8sSKGvw0EBv8A4HmtpKaOwhZQfBlzLWc=
 github.com/faetools/module-social v0.0.0-20230816213950-889e0b8bb660/go.mod h1:VcKdOWNzVShaZ5MmhQdEcIvrYY6l96GNXruo6gyJ440=
+github.com/faetools/module-social v0.0.0-20230825170901-0a14920f4503/go.mod h1:rC7RzB7PYujttKdMhs2jqN1YhV+mrlz8UxsAXp/5E2k=
