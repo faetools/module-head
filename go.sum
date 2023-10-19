@@ -1,12 +1,12 @@
-github.com/faetools/font-font-awesome v0.0.0-20231002175044-3a3ae29f5ac5/go.mod h1:ZNBw0Mn7Drc3dokfsKzi9fRl2C2zfn6Oo3wMn4UYql4=
+github.com/faetools/font-font-awesome v0.0.0-20231019001908-f594388c198e/go.mod h1:ZNBw0Mn7Drc3dokfsKzi9fRl2C2zfn6Oo3wMn4UYql4=
 github.com/faetools/module-css-bundler v0.0.0-20230929213230-863263410341/go.mod h1:3Rp3P4jkeOuX7Z1wnIoSEB3ayKI0p9EuFoinKNKD3Jo=
 github.com/faetools/module-gtm v0.0.0-20230929213542-7b3bc034482b h1:KYxSx0DBXSSF67hY8Wiet1JPcRGT5A0W83/55438rsI=
 github.com/faetools/module-gtm v0.0.0-20230929213542-7b3bc034482b/go.mod h1:nwF3pdh8/iuso8cktS5xNZlobY6GCrdCRM8RFFGHe8w=
 github.com/faetools/module-images v0.0.0-20231002175201-a6734bd0ae60 h1:wCx9HjdY1jBMn+HydMBqAKQqbBBBw3I6Tbb71v7tRbY=
 github.com/faetools/module-images v0.0.0-20231002175201-a6734bd0ae60/go.mod h1:1iX/25XaUpKyxBk71Xxs13KlebzQV7TNlmjJNOZJ76s=
-github.com/faetools/module-katex v0.0.0-20231002175112-f9fe9ee03b8d h1:FHY+SqHJlkiQPc2oD/m0Rl4NOWF8pfzZM2HkLdb8I98=
-github.com/faetools/module-katex v0.0.0-20231002175112-f9fe9ee03b8d/go.mod h1:xl7oQDqgLmDYHMBHTphZbUwJk++/kWXV5nZanOc9il8=
+github.com/faetools/module-katex v0.0.0-20231019001956-b1bfec76025e h1:6/A1XP8SKo9gj/m+hDdk4AV67u4CW7gASZD9R9Dh6Cg=
+github.com/faetools/module-katex v0.0.0-20231019001956-b1bfec76025e/go.mod h1:xl7oQDqgLmDYHMBHTphZbUwJk++/kWXV5nZanOc9il8=
 github.com/faetools/module-render-link v0.0.0-20230929213508-f4f7fa379c52/go.mod h1:R56WUJNfBOCKZPdSJTQMvKw+L5gd68UDHq3+ml8vjis=
-github.com/faetools/module-social v0.0.0-20231002175053-f1de72683baa h1:MDtPw1n15UQbKyn76ohMPNj9+4QMDPEVwRcI0STToos=
-github.com/faetools/module-social v0.0.0-20231002175053-f1de72683baa/go.mod h1:An4T6XaYjLRCPddHtUKiKMih+gVsEgMkiZZ+a9eC7Bk=
+github.com/faetools/module-social v0.0.0-20231019001925-4ec95993686d h1:9sLlA7yFAsFOAcvsqzpzVSk5VlI67LhjDl6mJriDRBk=
+github.com/faetools/module-social v0.0.0-20231019001925-4ec95993686d/go.mod h1:RaOTCb1NA/vSFocs3BZhBHSr6mA6MXHPlqkoE4GK89Y=
 github.com/faetools/module-util v0.0.0-20230929213210-25e9e4d6b347/go.mod h1:ggpeZrP6UZYnNnRj0IAfPUG4d/nJECr3W2CDFsxS0S0=
