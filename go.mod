@@ -1,6 +1,6 @@
 module github.com/faetools/module-head
 
-go 1.21.1
+go 1.21.3
 
 require (
 	github.com/faetools/module-gtm v0.0.0-20231031001713-31e1f7b263d5 // indirect
