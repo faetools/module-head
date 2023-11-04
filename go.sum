@@ -1,12 +1,12 @@
-github.com/faetools/font-font-awesome v0.0.0-20231031001502-206bfc391e7c/go.mod h1:xc8kD+0vUJP7mQ3OzTGJqPa/+6UYdUAZQ/HkMDgxwVs=
+github.com/faetools/font-font-awesome v0.0.0-20231104022416-f9092566fdee/go.mod h1:xc8kD+0vUJP7mQ3OzTGJqPa/+6UYdUAZQ/HkMDgxwVs=
 github.com/faetools/module-css-bundler v0.0.0-20231031001203-879352a4e6fa/go.mod h1:3Rp3P4jkeOuX7Z1wnIoSEB3ayKI0p9EuFoinKNKD3Jo=
 github.com/faetools/module-gtm v0.0.0-20231031001713-31e1f7b263d5 h1:tCP1vEHIUE2Ve+hOvAFDs84vZzkBeNTx+MZ218JO0AY=
 github.com/faetools/module-gtm v0.0.0-20231031001713-31e1f7b263d5/go.mod h1:nwF3pdh8/iuso8cktS5xNZlobY6GCrdCRM8RFFGHe8w=
 github.com/faetools/module-images v0.0.0-20231031001724-ac7b3b63e4a3 h1:yiOXmhSaIM8sshTDaBIrmmhz3SaTZZeFV/1afDZGbUQ=
 github.com/faetools/module-images v0.0.0-20231031001724-ac7b3b63e4a3/go.mod h1:xaAV/rZCBeWBMC7ZlK3QsEmpm9HAuYAe2c+UwcB+5YQ=
-github.com/faetools/module-katex v0.0.0-20231031001559-6b6960b4daaa h1:8cyA96Cw+IZHunxR8Un5ygbJZ/OqKbe2Ptd8sBW6Q8A=
-github.com/faetools/module-katex v0.0.0-20231031001559-6b6960b4daaa/go.mod h1:SRHP2PTfFT7yKh5B3j5l2hNSN3xXbQ1jDWjrRwCTiE4=
+github.com/faetools/module-katex v0.0.0-20231104022444-6f3bcfc58886 h1:gatH+fmm8h81hIrwTK7Nj5oHNYyyVc6ZnaZ/gWdTq2k=
+github.com/faetools/module-katex v0.0.0-20231104022444-6f3bcfc58886/go.mod h1:SRHP2PTfFT7yKh5B3j5l2hNSN3xXbQ1jDWjrRwCTiE4=
 github.com/faetools/module-render-link v0.0.0-20231031001629-c95c8f945fca/go.mod h1:R56WUJNfBOCKZPdSJTQMvKw+L5gd68UDHq3+ml8vjis=
-github.com/faetools/module-social v0.0.0-20231031001518-0dc0d112bc24 h1:NPEtiIZtOrrhqhOjmeAMlK9q2ZHVq4KSzlFX3Xo+Gq4=
-github.com/faetools/module-social v0.0.0-20231031001518-0dc0d112bc24/go.mod h1:hWNArQ3JRwzweCiOojZRrZNIK0tQdzk3/Z/DyrYNtbo=
+github.com/faetools/module-social v0.0.0-20231104022427-b2f05d830a5e h1:5wDTXjtxyJAkpnB3R6WhR7MDSgqtKP7G41SBCJ+yfv4=
+github.com/faetools/module-social v0.0.0-20231104022427-b2f05d830a5e/go.mod h1:Z4EsuA7MbtmLqwy7nGuYsZcSVltWxiRN9oHUqtphQO4=
 github.com/faetools/module-util v0.0.0-20231031001123-ab2092403d5e/go.mod h1:ggpeZrP6UZYnNnRj0IAfPUG4d/nJECr3W2CDFsxS0S0=

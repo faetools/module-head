@@ -45,6 +45,7 @@ github.com/faetools/module-katex v0.0.0-20231019001956-b1bfec76025e/go.mod h1:xl
 github.com/faetools/module-katex v0.0.0-20231019174401-cff3de1d4c90/go.mod h1:xl7oQDqgLmDYHMBHTphZbUwJk++/kWXV5nZanOc9il8=
 github.com/faetools/module-katex v0.0.0-20231027155239-8bd2890be90d/go.mod h1:mDpI4NZbzQ4lmU6BZ/BxYDDadBcRV432c0BRt4Bepeo=
 github.com/faetools/module-katex v0.0.0-20231031001559-6b6960b4daaa/go.mod h1:SRHP2PTfFT7yKh5B3j5l2hNSN3xXbQ1jDWjrRwCTiE4=
+github.com/faetools/module-katex v0.0.0-20231104022444-6f3bcfc58886/go.mod h1:SRHP2PTfFT7yKh5B3j5l2hNSN3xXbQ1jDWjrRwCTiE4=
 github.com/faetools/module-social v0.0.0-20230625035338-ed7e6f6afe49/go.mod h1:oEchJgPh9DatDMHUVKnPVrxW5GmUxCkl8UxBt3WSAho=
 github.com/faetools/module-social v0.0.0-20230731225939-035744581125/go.mod h1:Z0y9mAMtQiov394Lax6aOQbxVFQgmC01C6ydo0lUmxM=
 github.com/faetools/module-social v0.0.0-20230804235728-cc7da432461a/go.mod h1:JIWFdgy8zlco5euIM9CXun+ggh3/NH4OeoxLuqR+OGs=
@@ -58,3 +59,4 @@ github.com/faetools/module-social v0.0.0-20231019001925-4ec95993686d/go.mod h1:R
 github.com/faetools/module-social v0.0.0-20231019174344-1b724cda9bc0/go.mod h1:cmcp7ZDNIOHhy7NZKI9LgnY98dOpmQjcLrsXgWHAMpg=
 github.com/faetools/module-social v0.0.0-20231027155212-2cd30c760815/go.mod h1:Nr6bVz39ch5NasGuxmmOq8cmnIBvbJCN0tWjAUTt7/E=
 github.com/faetools/module-social v0.0.0-20231031001518-0dc0d112bc24/go.mod h1:hWNArQ3JRwzweCiOojZRrZNIK0tQdzk3/Z/DyrYNtbo=
+github.com/faetools/module-social v0.0.0-20231104022427-b2f05d830a5e/go.mod h1:Z4EsuA7MbtmLqwy7nGuYsZcSVltWxiRN9oHUqtphQO4=
