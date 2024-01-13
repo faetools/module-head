@@ -12,7 +12,17 @@
 	Note that Google doesn't support these tags anymore but it's still useful to have them.
 	Documentation: https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/rel
 -->
+{{ $p := .}}
 {{ if not .IsHome }}{{ with .Paginator }}
+
+{{/* Sanity checks  */}}
+{{ if .Pages }}
+{{ if eq (index .Pages 0).Parent $p.Parent }}
+
+	{{ range .Pages }}
+		<link rel="prefetch" href="{{ .Permalink }}" />
+	{{ end }}
+
 	{{ if .HasPrev }}
 		<link rel="prev" href="{{ .Prev.URL }}" />
 	{{ end }}
@@ -25,7 +35,7 @@
 		-->
 		<link rel="prefetch" href="{{ .Next.URL }}" />
 	{{ end }}
-{{- end }}{{ end -}}
+{{- end }}{{ end }}{{ end }}{{ end -}}
 
 
 {{- /*
