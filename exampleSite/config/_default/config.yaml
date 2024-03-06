@@ -33,8 +33,10 @@ params:
         - https://www.example.com/author/mark/ # TODO auto generate taxonomy
 languages:
   en:
-    locale: en_US
-    description: My awesome website!
+    params:
+      locale: en_US
+      description: My awesome website!
   de:
-    locale: de_DE
-    description: Meine tolle Webseite!
+    params:
+      locale: de_DE
+      description: Meine tolle Webseite!

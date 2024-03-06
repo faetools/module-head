@@ -12,31 +12,25 @@
 	Note that Google doesn't support these tags anymore but it's still useful to have them.
 	Documentation: https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/rel
 -->
-{{ $p := .}}
-{{ if not .IsHome }}{{ with .Paginator }}
 
-{{/* Sanity checks  */}}
-{{ if .Pages }}
-{{ if eq (index .Pages 0).Parent $p.Parent }}
+<!--
+	Pagination
+	Note that Google doesn't support these tags anymore but it's still useful to have them.
+	Documentation: https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/rel
 
-	{{ range .Pages }}
-		<link rel="prefetch" href="{{ .Permalink }}" />
-	{{ end }}
+	Browsers will prefetch content when the prefetch <link> tag directs it to, giving the developer control over what resources should be prefetched.
+-->
+{{ $pages := .Pages.ByWeight }}
 
-	{{ if .HasPrev }}
-		<link rel="prev" href="{{ .Prev.URL }}" />
-	{{ end }}
+{{ with $pages.Next . }}
+	<link rel="prefetch" href="{{ .Permalink }}" />
+	<link rel="next" href="{{ .Permalink }}" />
+{{ end }}
 
-	{{ if .HasNext }}
-		<link rel="next" href="{{ .Next.URL }}" />
-
-		<!--
-			Browsers will prefetch content when the prefetch <link> tag directs it to, giving the developer control over what resources should be prefetched.
-		-->
-		<link rel="prefetch" href="{{ .Next.URL }}" />
-	{{ end }}
-{{- end }}{{ end }}{{ end }}{{ end -}}
-
+{{ with $pages.Prev . }}
+	<link rel="prefetch" href="{{ .Permalink }}" />
+	<link rel="prev" href="{{ .Prev.URL }}" />
+{{ end }}
 
 {{- /*
 	Reference alternative output formats.
