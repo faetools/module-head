@@ -1,8 +1,8 @@
-# github.com/faetools/module-katex v0.0.0-20240113161651-dbd2f4218a68
-# github.com/faetools/module-css-bundler v0.0.0-20231219154506-0b5ea8b7a005
-# github.com/faetools/module-gtm v0.0.0-20231219155013-fd34c7f82177
-# github.com/faetools/module-images v0.0.0-20231224015450-280e6af50068
-# github.com/faetools/module-helpers v0.0.0-20231219154414-e9bf21781814
-# github.com/faetools/module-render-link v0.0.0-20231219154946-db0affda8798
-# github.com/faetools/module-social v0.0.0-20240113161631-1f2390980e3e
-# github.com/faetools/font-font-awesome v0.0.0-20240113161621-27ce86fcaf59
+# github.com/faetools/module-katex v0.0.0-20240306145358-a2aba49e3a68
+# github.com/faetools/module-css-bundler v0.0.0-20240306145130-8c5ebbc6f563
+# github.com/faetools/module-gtm v0.0.0-20240306145450-754ef84530b0
+# github.com/faetools/module-images v0.0.0-20240306145458-a842d14a5986
+# github.com/faetools/module-helpers v0.0.0-20240306145055-9ddee4ed3f9e
+# github.com/faetools/module-render-link v0.0.0-20240306145415-dc1210cc5076
+# github.com/faetools/module-social v0.0.0-20240306145339-be033ab5ba54
+# github.com/faetools/font-font-awesome v0.0.0-20240306145328-483db0e3b6ca
