@@ -13,11 +13,5 @@ featuredMedia:
 This is a post!
 
 The home page is [here](/).
-<!--
-This line used to be:
-The home page is [here]({{< relref "/" >}}) or [here]({{< ref "/" >}}).
-But this is not working anymore because we'd have a shortcode within a shortcode.
-Instead, render-link just takes care of relative links.
--->
 
 You can search many things on [duckduckgo](https://duckduckgo.com/).
