@@ -72,6 +72,8 @@ github.com/faetools/module-images v0.0.0-20261222050942-af852ea2cd22 h1:WrAJLLlT
 github.com/faetools/module-images v0.0.0-20261222050942-af852ea2cd22/go.mod h1:4Rt+4g0vBMERGThW409QDnA2/wfQTcF5MQxI+ubdqAg=
 github.com/faetools/module-images v0.0.0-20261222171053-63381b7328b2 h1:qLiO6tChNIeWmvBhf1pjF6eyOSDqBat4jQIL4UIHa68=
 github.com/faetools/module-images v0.0.0-20261222171053-63381b7328b2/go.mod h1:HvOr9FXWEMDIIZQ0/MbVJIY/NzHmg1Qow3eQazgEMO8=
+github.com/faetools/module-images v0.0.0-20261222225033-5d664a8635bd h1:Is8bBWP/xgMNTR1Eoff+oE8Dds4XJlBRxn/yZpsnhZw=
+github.com/faetools/module-images v0.0.0-20261222225033-5d664a8635bd/go.mod h1:HvOr9FXWEMDIIZQ0/MbVJIY/NzHmg1Qow3eQazgEMO8=
 github.com/faetools/module-katex v0.0.0-20261218171155-ef0b9496b27a h1:yIXg0ZQMmgBWr6bAHkzw2yQuevKThNvMPvjt2Eo5BxQ=
 github.com/faetools/module-katex v0.0.0-20261218171155-ef0b9496b27a/go.mod h1:4+9ndVzzwc8yU5/6ll340oIAfQFzMB6NOasy05Zd/So=
 github.com/faetools/module-katex v0.0.0-20261219050719-1a1b4c630b86 h1:zn8PGb9BcQboqkdUK6X/UpV29CP6xaRK0hY6LwEDdms=
