@@ -22,6 +22,8 @@ github.com/faetools/font-font-awesome v0.0.0-20261223050912-c59bc04e91d2 h1:W/fJ
 github.com/faetools/font-font-awesome v0.0.0-20261223050912-c59bc04e91d2/go.mod h1:oig6NR43JD/nrwY5YKnJkL7tKaV+5d/IuJztFkT1Vek=
 github.com/faetools/font-font-awesome v0.0.0-20261223112913-9ab2a455d1bb h1:06zBb1aUcfXiror516uWM0mYlKQNp5EcO02vuNshCAU=
 github.com/faetools/font-font-awesome v0.0.0-20261223112913-9ab2a455d1bb/go.mod h1:vsHmXtJNkiSBP3aVMGyTznwigTQRdyER7HRzEz5130w=
+github.com/faetools/font-font-awesome v0.0.0-20261223154306-5e6edd6acbf7 h1:AK2hVSPImdA13xexZgscADxnbgQx49WwdLlUmHIjo3M=
+github.com/faetools/font-font-awesome v0.0.0-20261223154306-5e6edd6acbf7/go.mod h1:WIpvFBRxTgmq3nXh305Rt3ouEOZ2J/wPeS8jC4KetDY=
 github.com/faetools/module-css-bundler v0.0.0-20241224005301-6c1c2d2eee90 h1:eWYRprPKyeoK7gsblPMiFyx9KnmLFH7YvLbFSu/Heuw=
 github.com/faetools/module-css-bundler v0.0.0-20241224005301-6c1c2d2eee90/go.mod h1:s9OrrawpPkbr1nt36aj04ws48Bmq49mPayboQZjnyvQ=
 github.com/faetools/module-css-bundler v0.0.0-20261219230631-197e4744643f h1:j75t2ggnPEk5KJZGxcwYuK9DtREvbMEMz77iQQTy2pQ=
@@ -44,6 +46,8 @@ github.com/faetools/module-css-bundler v0.0.0-20261223004833-a284fe8c4561 h1:UAZ
 github.com/faetools/module-css-bundler v0.0.0-20261223004833-a284fe8c4561/go.mod h1:s9OrrawpPkbr1nt36aj04ws48Bmq49mPayboQZjnyvQ=
 github.com/faetools/module-css-bundler v0.0.0-20261223103826-5e6e8cede549 h1:J/C0JRb+O+dP3JptfHhVXgtG4ROehkxQ/h75rOqAj5Q=
 github.com/faetools/module-css-bundler v0.0.0-20261223103826-5e6e8cede549/go.mod h1:s9OrrawpPkbr1nt36aj04ws48Bmq49mPayboQZjnyvQ=
+github.com/faetools/module-css-bundler v0.0.0-20261223153821-77e04f48ef14 h1:wdrGwbDjZ+LnCkDQ2PVIdZ7CnIla46k7PraRgVfh300=
+github.com/faetools/module-css-bundler v0.0.0-20261223153821-77e04f48ef14/go.mod h1:s9OrrawpPkbr1nt36aj04ws48Bmq49mPayboQZjnyvQ=
 github.com/faetools/module-gtm v0.0.0-20241220220554-360262c3fa3b h1:frFixaUK6WLqzsE4Nnz2OqNzPrsS+Smr3L+w29wm3pU=
 github.com/faetools/module-gtm v0.0.0-20241220220554-360262c3fa3b/go.mod h1:1Uve3aUYDJxyVP0pB0SeMVGzka/2yzcfNtW9lsnrMeA=
 github.com/faetools/module-gtm v0.0.0-20261218170607-025c96bf02b7 h1:3j4boYhsAc6QGKFf5EBedhXAuDH+56yga9VSZkOqHGM=
@@ -62,6 +66,8 @@ github.com/faetools/module-gtm v0.0.0-20261223004841-39e56f8416a9 h1:urPbKWr4J5+
 github.com/faetools/module-gtm v0.0.0-20261223004841-39e56f8416a9/go.mod h1:1Uve3aUYDJxyVP0pB0SeMVGzka/2yzcfNtW9lsnrMeA=
 github.com/faetools/module-gtm v0.0.0-20261223103601-b7c68616218b h1:jdZf3pKQ3EmzJhU4k8ClxEfC73p/91vCN5dhHNSCaqU=
 github.com/faetools/module-gtm v0.0.0-20261223103601-b7c68616218b/go.mod h1:1Uve3aUYDJxyVP0pB0SeMVGzka/2yzcfNtW9lsnrMeA=
+github.com/faetools/module-gtm v0.0.0-20261223153750-00551fc971b4 h1:otaAwRka7d7YdSBthJSZURiW0Hq4yyehAQRniThHHNs=
+github.com/faetools/module-gtm v0.0.0-20261223153750-00551fc971b4/go.mod h1:1Uve3aUYDJxyVP0pB0SeMVGzka/2yzcfNtW9lsnrMeA=
 github.com/faetools/module-helpers v0.0.0-20261218170538-d13ae059e9fc h1:IqFenMX0WrziCDy4bfPvvYm7oQKLV/ysIddSgCdxFjI=
 github.com/faetools/module-helpers v0.0.0-20261218170538-d13ae059e9fc/go.mod h1:HuAKjWHoPV/mmaapYiPxn3YxJKCdEDtNq7J4DDkru6I=
 github.com/faetools/module-helpers v0.0.0-20261219050356-1b628ef66ad0 h1:JCwBKvnVIiPaNhsXcTzWkPRoq0jfdMZFpJkhvqVwnCU=
@@ -78,6 +84,8 @@ github.com/faetools/module-helpers v0.0.0-20261223004846-bb35a09f69ca h1:5Q+hllq
 github.com/faetools/module-helpers v0.0.0-20261223004846-bb35a09f69ca/go.mod h1:HuAKjWHoPV/mmaapYiPxn3YxJKCdEDtNq7J4DDkru6I=
 github.com/faetools/module-helpers v0.0.0-20261223103549-f1d360824214 h1:1PgnTJZ9UiQwm8Xv9gzbrGpZzsbwldSoVi9bI1TQ/2E=
 github.com/faetools/module-helpers v0.0.0-20261223103549-f1d360824214/go.mod h1:HuAKjWHoPV/mmaapYiPxn3YxJKCdEDtNq7J4DDkru6I=
+github.com/faetools/module-helpers v0.0.0-20261223153721-e2305b6a5251 h1:seZM6XzFpPZSL/CvGWtldAtDgTyvaFrMWLFIOiqQQiQ=
+github.com/faetools/module-helpers v0.0.0-20261223153721-e2305b6a5251/go.mod h1:HuAKjWHoPV/mmaapYiPxn3YxJKCdEDtNq7J4DDkru6I=
 github.com/faetools/module-images v0.0.0-20241221194800-57e126b71d6c h1:dqH4EYLSt5euL64YSvqlrZ3owwE9MTXLEAgFqZhhTUc=
 github.com/faetools/module-images v0.0.0-20241221194800-57e126b71d6c/go.mod h1:KFkoSrv7Knn3mn7UUUd5Y/Srvo+IQ34K88G2a8n1zcE=
 github.com/faetools/module-images v0.0.0-20261217222754-91cba8844b16 h1:zl6oVlkQJoh+X4FIokxWNpcHlFI76rvpgSuIYJhVlRE=
@@ -98,6 +106,8 @@ github.com/faetools/module-images v0.0.0-20261223050948-9964293a9bde h1:9ooY3Ond
 github.com/faetools/module-images v0.0.0-20261223050948-9964293a9bde/go.mod h1:LZQRUFqKz25T77aMclBwA805djdNFxUk+JgUOODSw88=
 github.com/faetools/module-images v0.0.0-20261223104252-acfaaa22c2b3 h1:5nltfJZQfakkO3uuzsuv1JZsNW5w2QgcUMq5fyhpwC4=
 github.com/faetools/module-images v0.0.0-20261223104252-acfaaa22c2b3/go.mod h1:9a/oZoYXPSjodXCx6BkkeAK2ZYbIgD2vO/I9hc/1rXs=
+github.com/faetools/module-images v0.0.0-20261223154222-e6523a557967 h1:JZsvpbLyGZDR6SH3iiHc3xtq1YQwGh2k2zwMj66GbJ0=
+github.com/faetools/module-images v0.0.0-20261223154222-e6523a557967/go.mod h1:eM8InIiBwhOjFE5zW3EPz7cCaC57eq7JtOCb+Pl7cFI=
 github.com/faetools/module-katex v0.0.0-20241224005656-1849fef9ef24 h1:J1roUiTqUmunvfpv3OcLkzO+aILOU/SJIeHRHneHu5E=
 github.com/faetools/module-katex v0.0.0-20241224005656-1849fef9ef24/go.mod h1:4+9ndVzzwc8yU5/6ll340oIAfQFzMB6NOasy05Zd/So=
 github.com/faetools/module-katex v0.0.0-20261218171155-ef0b9496b27a h1:yIXg0ZQMmgBWr6bAHkzw2yQuevKThNvMPvjt2Eo5BxQ=
@@ -124,6 +134,8 @@ github.com/faetools/module-katex v0.0.0-20261223050831-1e15048f4fd2 h1:YOUO+py0y
 github.com/faetools/module-katex v0.0.0-20261223050831-1e15048f4fd2/go.mod h1:u8a7vTWKAKa41cGvxl1QvbeOwyTyNG2t05zx8h8CtQI=
 github.com/faetools/module-katex v0.0.0-20261223104649-4fbfbf3773ae h1:3xYc3j34RsqAK22Fid/UjTc+HBcWNAKATw/ljeRhRBM=
 github.com/faetools/module-katex v0.0.0-20261223104649-4fbfbf3773ae/go.mod h1:ABAvDC2a4rW0pnsqYMvklJkVDsq5KbeLzo5lJBqrZXI=
+github.com/faetools/module-katex v0.0.0-20261223154314-f0470a4455b5 h1:VZo4VHBQ95ZnhV3WirnGHFj7JR75fO8nDz/FXsxuvhU=
+github.com/faetools/module-katex v0.0.0-20261223154314-f0470a4455b5/go.mod h1:E393csQnb9TnumaHykcoV47nxqnE4GqkzvCnWFZujUA=
 github.com/faetools/module-render-link v0.0.0-20261218170608-6e27cbbdd1fe h1:kmDGRpIUPtBpLtrwCo++sGkN+ooKmhTj7rB1zjBzxSM=
 github.com/faetools/module-render-link v0.0.0-20261218170608-6e27cbbdd1fe/go.mod h1:TMYedRgijesX1l1G2U9FThuTgOHBVHBFrvcCfEaMc2U=
 github.com/faetools/module-render-link v0.0.0-20261219050401-affc8af7d22f h1:ryKCOyPkoMOSZvA4owyXcZan2waqvw/Lx5Yqju9o5dM=
@@ -140,6 +152,8 @@ github.com/faetools/module-render-link v0.0.0-20261223050612-a27657180fad h1:0CI
 github.com/faetools/module-render-link v0.0.0-20261223050612-a27657180fad/go.mod h1:TMYedRgijesX1l1G2U9FThuTgOHBVHBFrvcCfEaMc2U=
 github.com/faetools/module-render-link v0.0.0-20261223103630-e5bd92826413 h1:Z47iWPlHaXYgbGQ7kmoWqaeRaH4rlyL+Ocriv4OJZ0A=
 github.com/faetools/module-render-link v0.0.0-20261223103630-e5bd92826413/go.mod h1:TMYedRgijesX1l1G2U9FThuTgOHBVHBFrvcCfEaMc2U=
+github.com/faetools/module-render-link v0.0.0-20261223153734-901df0026333 h1:Q1pHvhGsQL9OpaDbSXAhAz+adYAJ5COyR62FsIfQgRk=
+github.com/faetools/module-render-link v0.0.0-20261223153734-901df0026333/go.mod h1:TMYedRgijesX1l1G2U9FThuTgOHBVHBFrvcCfEaMc2U=
 github.com/faetools/module-social v0.0.0-20241224005632-5a1d3283dbc9 h1:2HPKMS0s5Y1mSyqXCAu+xFIY19GpHuaWLPMcgiTJ2MQ=
 github.com/faetools/module-social v0.0.0-20241224005632-5a1d3283dbc9/go.mod h1:VKEfmjnDZ1kb5SolJc71ko8UDELFvwQlxuK4M+z/i/Y=
 github.com/faetools/module-social v0.0.0-20261218171407-b822b9c8f890 h1:58RikiaTFAVq3o2IEwZTy7np+Yy+rHszoWoVeHh6kjk=
@@ -168,3 +182,5 @@ github.com/faetools/module-social v0.0.0-20261223105220-dcb7649e549e h1:d2eRAfd5
 github.com/faetools/module-social v0.0.0-20261223105220-dcb7649e549e/go.mod h1:9wss45JYLvJTO0PsHGPhPj0zz9tCmwmwyixTLTDkQiE=
 github.com/faetools/module-social v0.0.0-20261223113023-dcc6ea86aba2 h1:oqOuh3hTGshZ5eDfSIWHhMprT6Q+qCyL26d9oMRYhUI=
 github.com/faetools/module-social v0.0.0-20261223113023-dcc6ea86aba2/go.mod h1:C8pkWr+bPU9QTDiOAGKhzgiERfZ3VRiYzMDsX53FKBw=
+github.com/faetools/module-social v0.0.0-20261223154533-566bde134e99 h1:yHY/JzxR2E7d3oTI0mlMOiHmCifxBuL4NBEtPqNs53k=
+github.com/faetools/module-social v0.0.0-20261223154533-566bde134e99/go.mod h1:94JTpWpuRCgX5Y7k9C11ByrFdxVgizPR5N4O159zpqY=
