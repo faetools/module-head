@@ -212,6 +212,8 @@ github.com/faetools/module-katex v0.0.0-20261224235410-ddc6fb168223 h1:fjrZzK6P6
 github.com/faetools/module-katex v0.0.0-20261224235410-ddc6fb168223/go.mod h1:AeOSNV1DbdYMB7A/JYkP3cg9dLJgYPxs4uc64C9FHqc=
 github.com/faetools/module-katex v0.0.0-20261225031103-e3c4f8ccf50d h1:dSQe+Byx5OjUkbG41crp10vmZA0YUMA97meznzlHDeA=
 github.com/faetools/module-katex v0.0.0-20261225031103-e3c4f8ccf50d/go.mod h1:bnhYxpMPJQi7JCYblgCgbQzdBQj5MPQV38S4DkSvaa4=
+github.com/faetools/module-katex v0.0.0-20261225101541-c4c9c66c731f h1:ljmJ8JtslWwZH9rMibX67J+mgJUAgHJ54qMLqXp11s8=
+github.com/faetools/module-katex v0.0.0-20261225101541-c4c9c66c731f/go.mod h1:bnhYxpMPJQi7JCYblgCgbQzdBQj5MPQV38S4DkSvaa4=
 github.com/faetools/module-render-link v0.0.0-20261218170608-6e27cbbdd1fe h1:kmDGRpIUPtBpLtrwCo++sGkN+ooKmhTj7rB1zjBzxSM=
 github.com/faetools/module-render-link v0.0.0-20261218170608-6e27cbbdd1fe/go.mod h1:TMYedRgijesX1l1G2U9FThuTgOHBVHBFrvcCfEaMc2U=
 github.com/faetools/module-render-link v0.0.0-20261219050401-affc8af7d22f h1:ryKCOyPkoMOSZvA4owyXcZan2waqvw/Lx5Yqju9o5dM=
