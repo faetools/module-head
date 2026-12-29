@@ -3,12 +3,12 @@ module github.com/faetools/module-head
 go 1.23.2
 
 require (
-	github.com/faetools/font-font-awesome v0.0.0-20261229181128-e5fbe97a4a33 // indirect
-	github.com/faetools/module-css-bundler v0.0.0-20261229180854-9e134cf4c08a // indirect
-	github.com/faetools/module-gtm v0.0.0-20261229180838-717ce8d081be // indirect
-	github.com/faetools/module-helpers v0.0.0-20261229180851-e2cda8704c82 // indirect
-	github.com/faetools/module-images v0.0.0-20261229181013-757d2a6f2567 // indirect
-	github.com/faetools/module-katex v0.0.0-20261229181129-64615834aa14 // indirect
-	github.com/faetools/module-render-link v0.0.0-20261229180853-855e0a8a69aa // indirect
-	github.com/faetools/module-social v0.0.0-20261229181433-0a3f83b494a1 // indirect
+	github.com/faetools/font-font-awesome v0.0.0-20261229204809-929ce8511f63 // indirect
+	github.com/faetools/module-css-bundler v0.0.0-20261229204618-28348f3e8699 // indirect
+	github.com/faetools/module-gtm v0.0.0-20261229204615-cd77fdb5d9f0 // indirect
+	github.com/faetools/module-helpers v0.0.0-20261229204616-c284020dd485 // indirect
+	github.com/faetools/module-images v0.0.0-20261229204717-b64b06606fd3 // indirect
+	github.com/faetools/module-katex v0.0.0-20261229204808-c58e09fb5092 // indirect
+	github.com/faetools/module-render-link v0.0.0-20261229204618-dec519b11b4c // indirect
+	github.com/faetools/module-social v0.0.0-20261229205054-f194abca7123 // indirect
 )
