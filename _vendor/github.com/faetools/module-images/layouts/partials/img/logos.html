@@ -1,0 +1,42 @@
+{{/*
+img/logos returns, in a list, the first logo the logo parameter of a site
+names, the site given alone or as Site, the current one by default. It
+compresses the logo, unless SkipCompression.
+
+Site            page.Site  optional
+SkipCompression bool       optional
+returns         []resource.Resource
+*/}}
+
+{{/* Input defaults */}}
+{{ $in := dict }}
+
+{{/* Parse input type */}}
+{{ $inputType := partial "type" . }}
+{{ if eq $inputType "site" }}{{/* input is the site */}}
+	{{ $in = dict "Site" . }}
+{{ else if eq $inputType "dict" }}{{/* input is dictionary */}}
+	{{ $in = . }}
+{{ else }}
+	{{ errorf "img/logos: input '%s' of type %q not supported" . $inputType }}
+{{ end }}
+
+{{ $site := $in.Site | default site }}
+
+{{ $media := slice }}
+{{ with $site.Params.logo }}
+	{{ $media = $media | append (index . 0) }}
+{{ end }}
+
+{{ $logos := slice }}
+
+{{ range $media }}
+	{{ $logo := partial "img/find-cached" (dict "ImageName" . "Page" $site.Home) }}
+	{{ if not $in.SkipCompression }}
+		{{ $logo = partial "img/compress-cached" $logo }}
+	{{ end }}
+
+	{{ $logos = $logos | append $logo }}
+{{ end }}
+
+{{ return $logos }}

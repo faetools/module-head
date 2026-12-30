@@ -1,0 +1,28 @@
+{{/*
+img/alt returns the alt text of an image, given alone or as Image: Alt, else
+Text, else the image's alt parameter, else ImageName or the image's name,
+without its extension and made readable.
+
+Alt       string             optional
+Text      any                optional
+Image     resource.Resource  optional
+ImageName string             optional
+returns   string
+*/}}
+
+{{/* Input defaults */}}
+{{ $in := dict }}
+
+{{/* Parse input type */}}
+{{ $inputType := partial "type" . }}
+{{ if eq $inputType "image" }}
+	{{ $in = dict "Image" . }}
+{{ else if eq $inputType "dict" }}{{/* input is dictionary */}}
+	{{ $in = . }}
+{{ else }}
+	{{ errorf "img/alt: input '%s' of type %q not supported" . $inputType }}
+{{ end }}
+
+{{ $alt := $in.Alt | default $in.Text | default $in.Image.Params.alt | default ($in.ImageName | default $in.Image.Name | replaceRE `\.[^\.]+$` "" | humanize) }}
+
+{{ return $alt }}

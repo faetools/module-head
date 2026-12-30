@@ -1,0 +1,30 @@
+{{- /*
+img/logo returns the logo of a site, given alone, by one of its pages or as
+Site, or an empty map where it has none.
+
+Site    page.Site  optional
+returns any
+*/ -}}
+
+{{/* Input defaults */}}
+{{ $in := dict }}
+
+{{/* Parse input type */}}
+{{ $inputType := partial "type" . }}
+{{ if eq $inputType "site" }}{{/* input is the site */}}
+	{{ $in = dict "Site" . }}
+{{ else if eq $inputType "page" }}{{/* input is a page */}}
+	{{ $in = dict "Site" .Site }}
+{{ else if eq $inputType "dict" }}{{/* input is dictionary */}}
+	{{ $in = . }}
+{{ else }}
+	{{ errorf "img/logo: input '%s' of type %q not supported" . $inputType }}
+{{ end }}
+
+{{/* If there are logos defined, return the first.  */}}
+{{ $logo := dict }}
+{{ with partial "img/logos" $in }}
+	{{ $logo = index . 0 }}
+{{ end }}
+
+{{ return $logo }}

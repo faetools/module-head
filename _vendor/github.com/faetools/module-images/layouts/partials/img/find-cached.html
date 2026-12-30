@@ -1,0 +1,11 @@
+{{/*
+img/find-cached returns what img/find returns, cached by page and name.
+
+Page         page.Page
+ImageName    string
+IgnoreErrors bool       optional
+returns      resource.Resource
+*/}}
+
+{{ $cacheKey := print .Page.RelPermalink .ImageName }}
+{{ return (partialCached "img/find" . $cacheKey) }}

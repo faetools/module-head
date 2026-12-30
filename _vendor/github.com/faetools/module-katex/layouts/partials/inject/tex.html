@@ -1,0 +1,11 @@
+{{- /*
+inject/tex loads KaTeX and its auto-render extension from the site's katex
+folder, deferred, and renders the math in the page's body once they load,
+where a page uses the tex shortcode.
+
+. page.Page
+*/ -}}
+{{- if .HasShortcode "tex" }}
+<script defer src="{{ .Site.BaseURL }}katex/katex.js"></script>
+<script defer src="{{ .Site.BaseURL }}katex/auto-render.js" onload="renderMathInElement(document.body)"></script>
+{{- end }}

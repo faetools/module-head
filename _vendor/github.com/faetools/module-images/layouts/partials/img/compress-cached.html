@@ -1,0 +1,44 @@
+{{/*
+img/compress-cached returns what img/compress returns for the same image, given
+alone or as Image, cached by image, format and dimensions.
+
+Image       resource.Resource  optional
+ImageName   string             optional
+Page        page.Page          optional
+Format      string             optional
+MaxFileSize int                optional
+Width       any                optional
+Height      any                optional
+returns     resource.Resource
+*/}}
+{{/*
+  Section: Calculate the final parameters out of the given parameters.
+*/}}
+
+{{/* Input defaults */}}
+{{ $in := dict "Format" "webp" "MaxFileSize" 200000 }}
+
+{{/* Parse input type */}}
+{{ $inputType := partial "type" . }}
+{{ if eq $inputType "image" }}{{/* default, input is image */}}
+	{{ $in = merge $in (dict "Image" .) }}
+{{ else if eq $inputType "dict" }}{{/* input is dictionary, merge */}}
+	{{ $in = merge $in . }}
+{{ else }}
+	{{ errorf "img/compress: input '%s' of type %q not supported" . $inputType }}
+{{ end }}
+
+{{/* Required Parameters Check */}}
+{{ if not $in.Image }}
+	{{ if not $in.ImageName }}
+		{{ errorf "img/compress-cached: neither Image nor ImageName given but arguments: %v" . }}
+	{{ end }}
+
+	{{ $in = merge $in (dict "Image" (partial "img/find-cached" $in)) }}
+{{ end }}
+
+{{/* Calculate width and height */}}
+{{ $dim := partial "img/dim" $in }}
+
+{{ $cacheKey := print $in.Image.Key "_" $in.Format "_" $dim.String }}
+{{ return (partialCached "img/compress" . $cacheKey) }}

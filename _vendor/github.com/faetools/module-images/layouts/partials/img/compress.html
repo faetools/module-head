@@ -1,0 +1,81 @@
+{{/*
+img/compress returns an image, given alone or as Image, or found by ImageName
+on Page, compressed for the web: at the dimensions img/dim works out from
+Width and Height, in Format, webp by default, and at the best quality that
+keeps it within MaxFileSize bytes, 200000 by default. An animated image or an
+SVG it returns as it is. Name is no longer read, and passing it warns.
+
+Image       resource.Resource  optional
+ImageName   string             optional
+Page        page.Page          optional
+Format      string             optional
+MaxFileSize int                optional
+Width       any                optional
+Height      any                optional
+Name        string             optional
+returns     resource.Resource
+*/}}
+
+{{/*
+  Section: Calculate the final parameters out of the given parameters.
+*/}}
+
+{{/* Input defaults */}}
+{{ $in := dict "Format" "webp" "MaxFileSize" 200000 }}
+
+{{/* Parse input type */}}
+{{ $inputType := partial "type" . }}
+{{ if eq $inputType "image" }}{{/* default, input is image */}}
+	{{ $in = merge $in (dict "Image" .) }}
+{{ else if eq $inputType "dict" }}{{/* input is dictionary, merge */}}
+	{{ $in = merge $in . }}
+
+	{{ if isset . "Name" }}
+		{{ warnf "renaming in img/compress deprecated (got %#v)" . }}
+	{{ end }}
+{{ else }}
+	{{ errorf "img/compress: input '%s' of type %q not supported" . $inputType }}
+{{ end }}
+
+{{/* Required Parameters Check */}}
+{{ if not $in.Image }}
+	{{ if not $in.ImageName }}
+		{{ errorf "img/compress: neither Image nor ImageName given but arguments: %s" . }}
+	{{ end }}
+
+	{{ $in = merge $in (dict "Image" (partial "img/find-cached" $in)) }}
+{{ end }}
+
+{{/*
+  Section: Recursively call the compression step until optimal quality is found.
+*/}}
+
+{{/* Check if we can compress. If not, default to the original image. */}}
+{{ $img := $in.Image }}
+{{ $tp := $img.MediaType.SubType }}
+{{ $isGif := and (eq $tp "webp") (in $img.Content "ANIM") | or (eq $tp "gif") }}
+{{ $isSVG := eq $tp "svg" }}
+
+{{ if not (or $isGif $isSVG) }}
+	{{/* Choose a suitable quality to start with. */}}
+	{{ $quality := 84 }}
+	{{ $dim := partial "img/dim" $in }}
+	{{ if or (lt $dim.Height 600) (lt $dim.Width 600) }}
+		{{ $quality = 100 }}
+	{{ else if eq $in.Format "webp" }}
+		{{ $quality = 92 }}
+	{{ end }}
+
+	{{ $img = partial "img/compress-step" (dict
+		"Image" $img
+		"Dimensions" $dim
+		"Quality" $quality
+		"Format" $in.Format
+		"MinQuality" 1
+		"MaxQuality" 100
+		"MaxFileSize" $in.MaxFileSize
+	)
+	}}
+{{ end }}
+
+{{ return $img }}

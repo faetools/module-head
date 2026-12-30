@@ -1,0 +1,45 @@
+{{- /*
+seo/description returns the description of a page for search engines: its
+seoDescription parameter, else its description, as plain text, else, for a
+regular page, its summary, on one line and cut to 146 characters, or, for
+any other page, the site's description parameter. Warnings where it is
+shorter than 100 or longer than 155 characters are still to do.
+
+.       page.Page
+returns string
+*/ -}}
+<!--
+This partial generates a description for the page that is good for SEO.
+-->
+
+<!-- We always want to take the seo description or description if available. -->
+{{ $description := .Params.seoDescription | default .Description | htmlUnescape | plainify }}
+
+{{ $minDescrLen := 100 }}
+{{ $maxDescrLen := 155 }}
+
+{{ if not $description }}
+	<!-- For irregular pages, we fall back to the site description. -->
+	{{ if not .IsPage }}
+		{{ $description = .Site.Params.description }}
+
+		<!-- For regular pages, we take the summary. -->
+	{{ else }}
+		{{ $description = .Summary | replaceRE "\\s+" " " | htmlUnescape | truncate (sub $maxDescrLen 9) }}
+	{{ end }}
+{{ end }}
+
+{{ if $description }}
+	{{ $under := sub $minDescrLen (len $description) }}
+	{{ $over := sub (len $description) $maxDescrLen }}
+
+	{{ if gt $under 0 }}
+		{{/*  {{ warnf "Description of %s (%q) is %d characters too short" . $description $under }}  TODO */}}
+	{{ else if gt $over 0 }}
+		{{/*  {{ warnf "Description of %s (%q) is %d characters too long." . $description $over }} TODO */}}
+	{{ end }}
+{{ else }}
+	{{/*  {{ warnf "No description provided for %s." . }}  */}}
+{{ end }}
+
+{{ return $description }}

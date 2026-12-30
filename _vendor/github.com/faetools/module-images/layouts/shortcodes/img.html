@@ -1,0 +1,26 @@
+{{- /*
+img renders the image src, as img/render finds it on the page and renders
+it, at width and height where given, with title as its title, alt as its
+alt text and class added to its class. isBlock is not read yet.
+
+src      string
+alt      string  optional
+title    string  optional
+class    string  optional
+width    int     optional
+height   int     optional
+isBlock  bool    optional
+*/ -}}
+{{- partial "img/render" (dict
+	"Page" .Page.Page
+	"Title" (.Get "title")
+	"Text" (.Get "alt")
+	"PlainText" (.Get "alt")
+	"ImageName" (.Get "src")
+	"IsBlock" (.Get "isBlock")
+	"Ordinal" -1
+	"Class" (.Get "class")
+	"Width" (.Get "width")
+	"Height" (.Get "height")
+)
+-}}
