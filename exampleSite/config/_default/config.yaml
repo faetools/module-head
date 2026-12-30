@@ -19,18 +19,18 @@ params:
     - https://twitter.com/AuthGerLearning
   authors:
     - name: Nikola Tesla
-      email: nikol.tesla@protonmail.com
-    - givenName: John
+      email: nikola.tesla@example.com
+    - givenName: Jane
       familyName: Doe
       displayName: Jane Doe
-      description: "John is a very good fellow."
+      description: "Jane is a very good fellow."
       image: Jane Doe.jpeg
       social:
         - https://www.facebook.com/notarealprofile/
       sites:
         - https://www.example.com/
       url:
-        - https://www.example.com/author/mark/ # TODO auto generate taxonomy
+        - https://www.example.com/author/jane/ # TODO auto generate taxonomy
 languages:
   en:
     params:
